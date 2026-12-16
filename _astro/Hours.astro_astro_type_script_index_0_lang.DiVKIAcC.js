@@ -1,0 +1,1 @@
+import{n as e}from"./status.C83h-LYK.js";var t=e(),n=document.querySelector(`[data-row="${t.index}"]`);if(n){n.classList.add(`is-today`);let e=n.querySelector(`[data-badge]`);e.hidden=!1,e.textContent=t.holiday?`Hoy · ${t.holiday}`:`Hoy`,n.querySelectorAll(`.segs i`)[Math.floor(t.hour)]?.classList.add(`now`)}
