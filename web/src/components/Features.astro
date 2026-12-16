@@ -1,0 +1,146 @@
+---
+import { url } from '../data/gym';
+const areas = [
+  { title: 'Peso libre', chip: 'Fuerza', text: 'Mancuernas, barras y discos para trabajo de fuerza.', img: '/media/fotos/mancuerna.webp', w: 1440, h: 1800, size: 'lg', pos: '50% 45%' },
+  { title: 'Máquinas y cardio', chip: 'Sala principal', text: 'Escaladoras, elípticas y máquinas guiadas.', img: '/media/fotos/sala-maquinas.webp', w: 1440, h: 960, size: 'lg', pos: '50% 50%' },
+  { title: 'Clases grupales', chip: 'Tabata', text: 'Sesiones dirigidas por la profesora Andrea.', img: '/media/fotos/tabata-andrea-1.webp', w: 1440, h: 1800, size: 'sm', pos: '50% 30%' },
+  { title: 'Acompañamiento', chip: 'Técnica', text: 'Orientación y corrección durante tu proceso.', img: '/media/fotos/tabata-andrea-4.webp', w: 1440, h: 1800, size: 'sm', pos: '50% 35%' },
+  { title: 'Parqueadero', chip: 'Calle 40', text: 'Exclusivo para usuarios, con acceso por la Calle 40.', img: '/media/fotos/fachada-letrero.webp', w: 1440, h: 1800, size: 'sm', pos: '50% 30%' },
+];
+---
+
+<section id="instalaciones" class="sec" aria-labelledby="feat-title">
+  <div class="container-x">
+    <div class="sec-head">
+      <div>
+        <p class="mono sec-num" data-reveal><b>01</b> — Instalaciones</p>
+        <h2 id="feat-title" class="display h-section" data-split>
+          <span class="line"><span>Todo para</span></span>
+          <span class="line"><span>entrenar</span></span>
+        </h2>
+      </div>
+      <p class="sec-side" data-reveal>
+        Un espacio completo para trabajar fuerza, resistencia y acondicionamiento, con orientación de nuestro equipo en cada etapa.
+      </p>
+    </div>
+
+    <ul class="grid" data-cards>
+      {areas.map((a, i) => (
+        <li class:list={['area', a.size]}>
+          <div class="ph">
+            <img class="bw" src={url(a.img)} alt="" width={a.w} height={a.h} loading="lazy" style={`object-position:${a.pos}`} data-zoom />
+          </div>
+          <div class="top">
+            <span class="chip">{a.chip}</span>
+            <span class="mono idx">0{i + 1}</span>
+          </div>
+          <div class="bottom">
+            <h3 class="display">{a.title}</h3>
+            <p>{a.text}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .sec {
+    padding: 140px 0;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 64px;
+  }
+  .area {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 20px;
+    background: var(--color-card);
+    min-height: 300px;
+  }
+  .area.lg {
+    grid-column: span 3;
+    min-height: 440px;
+  }
+  .area.sm {
+    grid-column: span 2;
+    min-height: 340px;
+  }
+  .ph {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+  .ph img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: filter 500ms ease, scale 900ms var(--ease-out-strong);
+  }
+  .ph::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, rgb(20 20 20 / 0.88) 0%, rgb(20 20 20 / 0.1) 55%);
+  }
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px;
+  }
+  .idx {
+    font-size: 11px;
+    color: var(--color-orange);
+  }
+  .bottom {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 22px;
+  }
+  .bottom h3 {
+    font-size: clamp(40px, 4vw, 60px);
+  }
+  .bottom p {
+    margin-top: 10px;
+    max-width: 32ch;
+    font-size: 14px;
+    color: #d8d4cd;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .area:hover img {
+      filter: grayscale(0) contrast(1.05) brightness(0.8);
+      scale: 1.04;
+    }
+  }
+  @media (max-width: 899px) {
+    .sec {
+      padding: 100px 0;
+    }
+    .grid {
+      grid-template-columns: 1fr 1fr;
+      margin-top: 44px;
+    }
+    .area.lg,
+    .area.sm {
+      grid-column: span 2;
+      min-height: 340px;
+    }
+    .area.sm:nth-child(n + 3) {
+      grid-column: span 1;
+      min-height: 300px;
+    }
+    .area.sm:last-child {
+      grid-column: span 2;
+    }
+  }
+  @media (max-width: 560px) {
+    .area.sm:nth-child(n + 3) {
+      grid-column: span 2;
+    }
+  }
+</style>

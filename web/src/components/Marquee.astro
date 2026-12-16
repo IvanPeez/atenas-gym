@@ -1,0 +1,58 @@
+---
+const items = ['Peso libre', 'Máquinas', 'Cardio', 'Clases grupales', 'Tabata', 'Acompañamiento', 'Parqueadero exclusivo'];
+---
+
+<div class="marquee" aria-hidden="true">
+  <div class="track" data-marquee>
+    {[0, 1].map(() => (
+      <ul>
+        {items.map((t) => (
+          <li class="display">{t}<span class="dot">•</span></li>
+        ))}
+      </ul>
+    ))}
+  </div>
+</div>
+
+<style>
+  .marquee {
+    overflow: clip;
+    padding: 28px 0;
+    border-block: 1px solid var(--color-line);
+  }
+  .track {
+    display: flex;
+    width: max-content;
+    animation: marquee 38s linear infinite;
+  }
+  ul {
+    display: flex;
+  }
+  li {
+    display: flex;
+    align-items: center;
+    font-size: clamp(44px, 6vw, 88px);
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  li:nth-child(even) {
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgb(242 239 233 / 0.55);
+  }
+  .dot {
+    margin: 0 0.35em;
+    color: var(--color-orange);
+    -webkit-text-stroke: 0;
+    font-size: 0.6em;
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .track {
+      animation: none;
+    }
+  }
+</style>

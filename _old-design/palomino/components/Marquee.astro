@@ -1,0 +1,78 @@
+---
+const items = [
+  'Lun a vie 5 a.m. – 11 p.m.',
+  'Sábados 8 a.m. – 3 p.m.',
+  'Domingos y festivos 9 a.m. – 2 p.m.',
+  'Carrera 15 #39-57',
+  'Cali, Colombia',
+  '@atenasgymcali',
+];
+---
+
+<section class="marquee-section" aria-labelledby="marquee-title">
+  <h2 id="marquee-title" class="label wrap center-label">Horarios y sede</h2>
+  <div class="marquee" data-marquee>
+    {[0, 1].map((copy) => (
+      <ul class="marquee-row" aria-hidden={copy === 1 ? 'true' : undefined}>
+        {items.map((it) => <li>{it}</li>)}
+      </ul>
+    ))}
+  </div>
+</section>
+
+<style>
+  .marquee-section {
+    padding: 72px 0 96px;
+    background: var(--color-black);
+  }
+  .center-label {
+    display: flex;
+    justify-content: center;
+  }
+  .marquee {
+    display: flex;
+    margin-top: 48px;
+    overflow: hidden;
+  }
+  .marquee-row {
+    display: flex;
+    flex: none;
+    gap: 80px;
+    padding-right: 80px;
+    animation: marquee 40s linear infinite;
+  }
+  .marquee-row li {
+    display: flex;
+    align-items: center;
+    gap: 80px;
+    font-size: clamp(18px, 1.6vw, 24px);
+    font-weight: 500;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .marquee-row li::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: var(--color-orange);
+    transform: rotate(45deg);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .marquee:hover .marquee-row {
+      animation-play-state: paused;
+    }
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(-100%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-row {
+      animation: none;
+    }
+    .marquee {
+      flex-wrap: wrap;
+    }
+  }
+</style>

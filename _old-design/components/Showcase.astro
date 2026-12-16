@@ -1,0 +1,219 @@
+---
+const cards = [
+  {
+    name: 'La sede',
+    text: 'Sobre la Carrera 15 con calle 39, en Cali. Pasa, conoce el espacio y entrena.',
+    img: '/img/reel-fachada.jpg',
+    alt: 'Frente de Atenas Gym con motos parqueadas en la calle',
+    tone: 'orange',
+  },
+  {
+    name: 'Pesas y máquinas',
+    text: 'Press, poleas y estructuras para trabajar todo el cuerpo a tu ritmo.',
+    img: '/img/reel-equipo.jpg',
+    alt: 'Socio haciendo press de hombros en la sala de máquinas',
+    tone: 'stone',
+  },
+  {
+    name: 'Tu horario',
+    text: 'Antes del trabajo o al salir: de lunes a viernes, de 5 a.m. a 11 p.m.',
+    img: '/img/reel-entreno.jpg',
+    alt: 'Socio descansando entre series frente a una máquina de pesas',
+    tone: 'smoke',
+  },
+  {
+    name: 'Familia Atenas',
+    text: 'Música, disfraces en Halloween y retos: aquí todos se conocen.',
+    img: '/img/reel-halloween.jpg',
+    alt: 'Entrenador bailando con luces de colores en una clase de Halloween',
+    tone: 'orange',
+  },
+  {
+    name: 'Sin excusas',
+    text: 'Me ghostearon, pero las pesas nunca me dejan en visto.',
+    img: '/img/fantasma.jpg',
+    alt: 'Dos socios disfrazados de fantasma con un cartel en la sala de pesas',
+    tone: 'stone',
+  },
+];
+---
+
+<section id="espacio" class="showcase" data-chapter="ink" aria-labelledby="showcase-title">
+  <div class="stage" data-showcase-stage>
+    <img class="stage-bg" src="/img/reel-equipo.jpg" alt="" width="360" height="640" loading="lazy" data-stage-bg />
+    <h2 id="showcase-title" class="stage-title display shell" data-stage-title>
+      Así se vive<br />Atenas
+    </h2>
+    <div class="track-frame">
+    <ul class="track" data-showcase-track>
+      {cards.map((c) => (
+        <li class:list={['card', `card--${c.tone}`]}>
+          <div class="card-photo">
+            <img src={c.img} alt={c.alt} width="360" height="640" loading="lazy" />
+          </div>
+          <div class="card-panel">
+            <h3 class="card-name">{c.name}</h3>
+            <p class="card-text">{c.text}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .showcase {
+    position: relative;
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .stage {
+    position: relative;
+    height: 100svh;
+    min-height: 720px;
+    overflow: hidden;
+  }
+  .stage-bg {
+    position: absolute;
+    inset: -4%;
+    width: 108%;
+    height: 108%;
+    object-fit: cover;
+    filter: brightness(0.42) saturate(0.8) blur(3px);
+    transform-origin: center;
+  }
+  .stage-title {
+    position: absolute;
+    top: 120px;
+    left: 0;
+    font-size: clamp(48px, 7vw, 112px);
+    color: var(--color-paper);
+    z-index: 1;
+  }
+  /* El marco recorta las tarjetas dentro de los márgenes de la página. */
+  .track-frame {
+    position: absolute;
+    inset: 0 clamp(16px, 2.2vw, 32px);
+    overflow: hidden;
+    z-index: 2;
+  }
+  .track {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    display: flex;
+    gap: 40px;
+    padding-left: 44vw;
+    transform: translateY(-38%);
+  }
+  .card {
+    flex: none;
+    width: clamp(340px, 30vw, 440px);
+    display: flex;
+    flex-direction: column;
+  }
+  .card-photo {
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background: var(--color-smoke);
+  }
+  .card-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 35%;
+    transition: transform 600ms var(--ease-out-strong);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .card:hover .card-photo img {
+      transform: scale(1.04);
+    }
+  }
+  .card-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 24px 28px 28px;
+    min-height: 168px;
+  }
+  .card--orange .card-panel {
+    background: var(--color-orange);
+    color: var(--color-ink);
+  }
+  .card--stone .card-panel {
+    background: var(--color-stone);
+    color: var(--color-ink);
+  }
+  .card--smoke .card-panel {
+    background: var(--color-char);
+    color: var(--color-paper);
+  }
+  .card-name {
+    font-weight: 900;
+    font-stretch: 82%;
+    font-variation-settings: "wdth" 82;
+    font-size: clamp(30px, 2.6vw, 40px);
+    line-height: 1;
+    text-transform: uppercase;
+  }
+  .card-text {
+    font-size: 16px;
+    line-height: 1.45;
+  }
+
+  /* Teléfono, tablet y movimiento reducido: sin pin, tarjetas apiladas. */
+  @media (max-width: 899px), (prefers-reduced-motion: reduce) {
+    .stage {
+      height: auto;
+      min-height: 0;
+      overflow: visible;
+      padding-block: 120px 96px;
+      display: flex;
+      flex-direction: column;
+    }
+    .stage-title {
+      order: -1;
+    }
+    .stage-bg {
+      position: relative;
+      inset: auto;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 5;
+      max-height: 80svh;
+      filter: brightness(0.75);
+      margin-top: 32px;
+    }
+    .stage-title {
+      position: static;
+      font-size: 9vw;
+    }
+    .track-frame {
+      position: static;
+      overflow: visible;
+    }
+    .track {
+      position: static;
+      transform: none;
+      flex-direction: column;
+      gap: 24px;
+      padding: 32px clamp(16px, 2.2vw, 32px) 0;
+    }
+    .card {
+      width: 100%;
+    }
+    .card-photo {
+      aspect-ratio: 4 / 3;
+    }
+    .card-panel {
+      min-height: 0;
+    }
+  }
+  @media (min-width: 600px) and (max-width: 899px) {
+    .track {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

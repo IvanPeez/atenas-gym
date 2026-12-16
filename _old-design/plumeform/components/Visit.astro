@@ -1,0 +1,173 @@
+---
+import Arrow from './Arrow.astro';
+import { gym } from '../data/gym';
+---
+
+<section id="sede" class="visit" aria-labelledby="visit-title">
+  <div class="container-x head">
+    <h2 id="visit-title" class="h-section" data-reveal>Visítanos en la Carrera 15</h2>
+    <p class="lede" data-reveal>
+      Nos encontramos en la Carrera 15 #39-57, entre las calles 39 y 40, en Cali. Conoce nuestras instalaciones en el siguiente recorrido.
+    </p>
+  </div>
+
+  <div class="container-x" data-reveal>
+    <div class="glow-card">
+      <div class="glow-inner visit-card">
+        <div class="visit-info">
+          <p class="info-kicker">Sede Atenas Gym</p>
+          <p class="info-title">Carrera 15 #39-57</p>
+          <p class="info-sub">{gym.city}</p>
+
+          <dl class="info-grid tabular">
+            <div class="wide">
+              <dt>Hoy</dt>
+              <dd data-open-status>Abierto los 7 días</dd>
+              <a class="link-u hours-link" href="#horarios">Ver horario completo</a>
+            </div>
+            <div><dt>Teléfono</dt><dd><a href="tel:+573113989665">{gym.phone}</a></dd></div>
+            <div><dt>Parqueadero</dt><dd>Exclusivo, acceso por la Calle 40</dd></div>
+          </dl>
+
+          <div class="info-actions">
+            <a class="btn" href={gym.maps} target="_blank" rel="noopener">Cómo llegar <Arrow /></a>
+          </div>
+        </div>
+
+        <figure class="visit-video">
+          <video
+            src="/media/video/recorrido-sede.mp4"
+            poster="/media/video/recorrido-poster.jpg"
+            controls
+            playsinline
+            preload="none"
+            aria-label="Recorrido en video por la sede de Atenas Gym, desde la Carrera 15 hasta la sala de máquinas"
+          ></video>
+          <figcaption>Recorrido por la sede · 1 min</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .visit {
+    padding: 150px 0;
+    background: var(--color-cream);
+  }
+  .head {
+    text-align: center;
+    margin-bottom: 56px;
+  }
+  .head .lede {
+    margin-top: 22px;
+  }
+  .visit-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    min-height: 480px;
+  }
+  .visit-info {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(24px, 4vw, 44px);
+    background: var(--color-card);
+  }
+  .info-kicker {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--color-mute);
+  }
+  .info-title {
+    margin-top: 6px;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .info-sub {
+    color: var(--color-mute);
+  }
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 28px;
+  }
+  .info-grid div {
+    padding: 12px 14px;
+    border: 1px solid var(--color-line);
+    border-radius: 12px;
+  }
+  .info-grid dt {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--color-mute);
+  }
+  .info-grid dd {
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .info-grid dd[data-open-status] {
+    color: var(--color-orange-deep);
+  }
+  .info-grid .wide {
+    grid-column: 1 / -1;
+  }
+  .hours-link {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--color-mute);
+  }
+  .info-actions {
+    margin-top: auto;
+    padding-top: 28px;
+  }
+  .visit-video {
+    position: relative;
+    margin: 0;
+    background: var(--color-night);
+  }
+  .visit-video video {
+    width: 100%;
+    height: 100%;
+    min-height: 320px;
+    object-fit: cover;
+    display: block;
+  }
+  .visit-video figcaption {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgb(26 26 26 / 0.7);
+    color: #f5f5f5;
+    font-size: 12px;
+    font-weight: 700;
+    pointer-events: none;
+  }
+  @media (max-width: 899px) {
+    .visit {
+      padding: 110px 0;
+    }
+    .visit-card {
+      grid-template-columns: 1fr;
+    }
+    .visit-video {
+      order: -1;
+    }
+    .visit-video video {
+      aspect-ratio: 16 / 9;
+      min-height: 0;
+      height: auto;
+    }
+  }
+  @media (max-width: 420px) {
+    .info-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

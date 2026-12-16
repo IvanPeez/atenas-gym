@@ -1,0 +1,119 @@
+---
+import Wordmark from './Wordmark.astro';
+import { gym, waLink } from '../data/gym';
+---
+
+<footer data-chapter="orange" class="footer shell">
+  <div class="footer-top">
+    <a href="#top" class="text-[22px]" aria-label="Atenas Gym, volver arriba"><Wordmark /></a>
+    <p>{gym.street}<br />{gym.city}</p>
+    <p>Lun a vie 5 a.m. – 11 p.m.<br />Sáb 8 a.m. – 3 p.m. · Dom y festivos 9 a.m. – 2 p.m.</p>
+    <a href="#top" class="footer-up link-ink">Volver arriba ↑</a>
+  </div>
+
+  <div class="footer-call">
+    <h2 class="footer-label">Escríbenos por WhatsApp</h2>
+    <a class="footer-phone tabular" href={waLink('Hola Atenas Gym, quiero información de los planes.')} target="_blank" rel="noopener" data-footer-phone>
+      {gym.phone}
+    </a>
+  </div>
+
+  <div class="footer-meta">
+    <p class="footer-links">
+      <a class="link-ink" href={gym.instagram} target="_blank" rel="noopener">Instagram</a>
+      <a class="link-ink" href={gym.facebook} target="_blank" rel="noopener">Facebook</a>
+      <a class="link-ink" href={gym.maps} target="_blank" rel="noopener">Google Maps</a>
+    </p>
+    <p>Fotos de @atenasgymcali</p>
+    <p class="text-right">Cali · 2026</p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--color-orange);
+    color: var(--color-ink);
+    min-height: 92svh;
+    display: flex;
+    flex-direction: column;
+    padding-top: 40px;
+    padding-bottom: 28px;
+    --mark-box: var(--color-ink);
+    --mark-box-ink: var(--color-orange);
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: auto 1fr 1.4fr auto;
+    gap: 32px;
+    align-items: start;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .footer-up {
+    font-weight: 700;
+  }
+  .footer-call {
+    margin-top: auto;
+    padding-block: 64px 48px;
+  }
+  .footer-label {
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 12px;
+  }
+  .footer-phone {
+    display: block;
+    font-weight: 900;
+    font-stretch: 82%;
+    font-variation-settings: "wdth" 82;
+    letter-spacing: -0.02em;
+    font-size: clamp(48px, 12.6vw, 240px);
+    line-height: 0.9;
+    white-space: nowrap;
+    margin-left: -0.04em;
+    transition: color 220ms ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .footer-phone:hover {
+      color: var(--color-paper);
+    }
+  }
+  .footer-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .footer-meta > :nth-child(2) {
+    text-align: center;
+  }
+  .footer-links {
+    display: flex;
+    gap: 20px;
+  }
+
+  @media (max-width: 767px) {
+    .footer {
+      min-height: 0;
+    }
+    .footer-top {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .footer-call {
+      padding-block: 120px 40px;
+    }
+    .footer-phone {
+      font-size: 11.6vw;
+    }
+    .footer-meta {
+      grid-template-columns: 1fr;
+      gap: 8px;
+      font-size: 13px;
+    }
+    .footer-meta > * {
+      text-align: left !important;
+    }
+  }
+</style>

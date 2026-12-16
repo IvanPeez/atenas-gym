@@ -1,0 +1,183 @@
+---
+import Arrow from './Arrow.astro';
+
+// Frases publicadas por la propia marca en Instagram; no son reseñas de clientes.
+const voices = [
+  { quote: 'Me ghostearon, pero las pesas nunca me dejan en visto.', url: 'https://www.instagram.com/atenasgymcali/p/DesUxLVFZkv/' },
+  { quote: 'Después de los días difíciles, volvamos a lo que nos hace bien.', url: 'https://www.instagram.com/atenasgymcali/p/Dcc6dQPuCdd/' },
+  { quote: 'Entrena, cuida de ti y celebra con nosotros.', url: 'https://www.instagram.com/atenasgymcali/p/DdarCEJOlFF/' },
+  { quote: 'POV: el gym a las 7 de la noche.', url: 'https://www.instagram.com/atenasgymcali/reel/DdkXUh5OSZm/' },
+];
+---
+
+<section class="voices" aria-labelledby="voices-title">
+  <h2 id="voices-title" class="label voices-label">Dicho en Atenas</h2>
+
+  <div class="voices-stage" data-voices>
+    <span class="col-line col-line--l" aria-hidden="true"></span>
+    <span class="col-line col-line--r" aria-hidden="true"></span>
+
+    {voices.map((v, i) => (
+      <figure class="voice" data-voice hidden={i !== 0}>
+        <blockquote class="voice-quote">{v.quote}</blockquote>
+        <figcaption class="voice-by">
+          <img src="/img/logo.jpg" alt="" width="64" height="64" loading="lazy" />
+          <span class="voice-name">@atenasgymcali</span>
+          <span class="voice-role">Publicación de Instagram</span>
+          <a class="arrow-link" href={v.url} target="_blank" rel="noopener">Ver la publicación <Arrow /></a>
+        </figcaption>
+      </figure>
+    ))}
+
+    <div class="voice-dots" role="group" aria-label="Elegir frase">
+      {voices.map((_, i) => (
+        <button type="button" aria-label={`Frase ${i + 1}`} aria-pressed={i === 0 ? 'true' : 'false'} data-dot={i}></button>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const stage = document.querySelector<HTMLElement>('[data-voices]');
+  if (stage) {
+    const slides = [...stage.querySelectorAll<HTMLElement>('[data-voice]')];
+    const dots = [...stage.querySelectorAll<HTMLButtonElement>('[data-dot]')];
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let current = 0;
+    let timer: number | undefined;
+
+    const show = (n: number) => {
+      if (n === current) return;
+      const prev = slides[current];
+      const next = slides[n];
+      current = n;
+      dots.forEach((d, i) => d.setAttribute('aria-pressed', String(i === n)));
+      if (reduce) {
+        prev.hidden = true;
+        next.hidden = false;
+        return;
+      }
+      prev.animate([{ opacity: 1, filter: 'blur(0)' }, { opacity: 0, filter: 'blur(8px)' }], {
+        duration: 260, easing: 'ease-out', fill: 'forwards',
+      }).onfinish = () => {
+        prev.hidden = true;
+        next.hidden = false;
+        next.animate(
+          [{ opacity: 0, filter: 'blur(8px)', transform: 'translateY(12px)' }, { opacity: 1, filter: 'blur(0)', transform: 'none' }],
+          { duration: 520, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' },
+        );
+      };
+    };
+    const auto = () => {
+      clearInterval(timer);
+      if (!reduce) timer = window.setInterval(() => show((current + 1) % slides.length), 6000);
+    };
+    dots.forEach((d, i) => d.addEventListener('click', () => { show(i); auto(); }));
+    stage.addEventListener('pointerenter', () => clearInterval(timer));
+    stage.addEventListener('pointerleave', auto);
+    auto();
+  }
+</script>
+
+<style>
+  .voices {
+    padding: 64px 0 0;
+    background: var(--color-black);
+  }
+  .voices-label {
+    display: flex;
+    justify-content: center;
+  }
+  .voices-stage {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 560px;
+    margin-top: 32px;
+    padding: 80px 0;
+    border-top: 1px solid var(--color-line);
+    border-bottom: 1px solid var(--color-line);
+  }
+  .col-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--color-line);
+  }
+  .col-line--l {
+    left: 16.6%;
+  }
+  .col-line--r {
+    right: 16.6%;
+  }
+  .voice {
+    grid-area: 1 / 1;
+    margin: 0;
+    max-width: 640px;
+    padding: 0 24px;
+    text-align: center;
+  }
+  .voice[hidden] {
+    display: none;
+  }
+  .voice-quote {
+    font-size: clamp(26px, 2.3vw, 34px);
+    font-weight: 400;
+    line-height: 1.2;
+  }
+  .voice-by {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    margin-top: 56px;
+  }
+  .voice-by img {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    margin-bottom: 10px;
+  }
+  .voice-name {
+    font-size: 20px;
+    font-weight: 500;
+  }
+  .voice-role {
+    font-size: 14px;
+    color: var(--color-mute);
+    margin-bottom: 20px;
+  }
+  .voice-dots {
+    position: absolute;
+    bottom: 28px;
+    display: flex;
+    gap: 4px;
+  }
+  .voice-dots button {
+    width: 28px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+  }
+  .voice-dots button::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-line);
+    transition: background-color 200ms ease, transform 200ms var(--ease-out-strong);
+  }
+  .voice-dots button[aria-pressed='true']::before {
+    background: var(--color-orange);
+    transform: scale(1.25);
+  }
+  @media (max-width: 767px) {
+    .col-line {
+      display: none;
+    }
+    .voices-stage {
+      min-height: 520px;
+    }
+  }
+</style>

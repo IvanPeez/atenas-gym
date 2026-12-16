@@ -1,0 +1,143 @@
+---
+import { gym } from '../data/gym';
+
+const pages = [
+  { href: '#top', label: 'Inicio' },
+  { href: '#planes', label: 'Planes' },
+  { href: '#horarios', label: 'Horarios' },
+  { href: '#comunidad', label: 'Comunidad' },
+  { href: '#sede', label: 'Sede' },
+];
+---
+
+<footer class="footer wrap">
+  <div class="footer-top">
+    <span class="footer-mark" aria-hidden="true">A</span>
+    <div class="footer-cols">
+      <div>
+        <p class="footer-h">Información</p>
+        <ul>
+          <li><a href={gym.maps} target="_blank" rel="noopener">{gym.street}</a></li>
+          <li>{gym.city}</li>
+          <li><a href="tel:+573113989665">{gym.phone}</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-h">Páginas</p>
+        <ul>
+          {pages.map((p) => <li><a href={p.href}>{p.label}</a></li>)}
+        </ul>
+      </div>
+      <div>
+        <p class="footer-h">Redes</p>
+        <ul>
+          <li><a href={gym.instagram} target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href={gym.facebook} target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href={gym.whatsapp} target="_blank" rel="noopener">WhatsApp</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-h">Horario</p>
+        <ul>
+          <li>Lun a vie 5 a.m. – 11 p.m.</li>
+          <li>Sábados 8 a.m. – 3 p.m.</li>
+          <li>Dom y festivos 9 a.m. – 2 p.m.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-copy">© 2026 Atenas Gym · Cali</p>
+  </div>
+
+  <p class="footer-word" aria-hidden="true" data-footer-word>ATENAS GYM</p>
+</footer>
+
+<style>
+  /* El footer queda debajo y se descubre cuando el contenido sube, como en la referencia. */
+  .footer {
+    position: sticky;
+    bottom: 0;
+    z-index: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 100svh;
+    overflow: clip;
+    padding-top: 120px;
+    background: var(--color-orange);
+    color: var(--color-black);
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 48px;
+    align-items: start;
+  }
+  .footer-mark {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    background: var(--color-black);
+    color: var(--color-orange);
+    font-size: 26px;
+    font-weight: 800;
+  }
+  .footer-cols {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 32px;
+  }
+  .footer-h {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .footer-cols ul {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 15px;
+  }
+  .footer-cols a {
+    text-decoration-line: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 3px;
+    transition: text-decoration-color 200ms ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .footer-cols a:hover {
+      text-decoration-color: currentColor;
+    }
+  }
+  .footer-copy {
+    font-size: 12px;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .footer-word {
+    font-size: 15.6vw;
+    font-weight: 500;
+    line-height: 0.8;
+    letter-spacing: -0.04em;
+    white-space: nowrap;
+    margin: 64px 0 -0.04em -0.04em;
+    color: var(--color-black);
+  }
+
+  @media (max-width: 899px) {
+    .footer {
+      position: relative;
+      min-height: 0;
+      padding-top: 72px;
+    }
+    .footer-top {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+    .footer-cols {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

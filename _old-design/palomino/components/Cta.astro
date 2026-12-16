@@ -1,0 +1,65 @@
+---
+import Arrow from './Arrow.astro';
+import { gym, waLink } from '../data/gym';
+---
+
+<section class="cta wrap" aria-labelledby="cta-title">
+  <h2 id="cta-title" class="cta-title">
+    <span class="cta-line"><span data-cta-word>Te esperamos</span></span>
+    <span class="cta-line"><span data-cta-word>en la <em>15.</em></span></span>
+  </h2>
+  <div class="cta-actions" data-reveal>
+    <a class="pill" href={gym.maps} target="_blank" rel="noopener">Cómo llegar <Arrow /></a>
+    <a class="arrow-link" href={waLink('Hola Atenas Gym, quiero ir a entrenar.')} target="_blank" rel="noopener">Escribir por WhatsApp <Arrow /></a>
+  </div>
+</section>
+
+<style>
+  .cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 48px;
+    min-height: 100svh;
+    padding-block: 160px;
+    background: var(--color-black);
+    border-radius: 0 0 14px 14px;
+    text-align: center;
+  }
+  .cta-title {
+    font-size: clamp(56px, 10vw, 168px);
+    font-weight: 600;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+  }
+  .cta-line {
+    display: block;
+    overflow: clip;
+    overflow-clip-margin: 0.06em;
+  }
+  .cta-line > span {
+    display: inline-block;
+  }
+  .cta-title em {
+    font-style: normal;
+    color: var(--color-orange);
+  }
+  .cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 16px 32px;
+  }
+  @media (max-width: 767px) {
+    .cta {
+      min-height: 0;
+      padding-block: 128px;
+    }
+    .cta-title {
+      font-size: 14vw;
+    }
+  }
+</style>

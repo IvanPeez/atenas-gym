@@ -1,0 +1,11 @@
+# Herramientas locales del editor/agente
+.claude/skills/
+.claude/settings.local.json
+skills-lock.json
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Capturas del inspector de diseño
+web/.taste-skill/

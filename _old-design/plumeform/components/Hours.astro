@@ -1,0 +1,286 @@
+---
+import Arrow from './Arrow.astro';
+import { hours, fmtHour, gym } from '../data/gym';
+
+const groups = [
+  { label: 'Entre semana', days: [0, 1, 2, 3, 4] },
+  { label: 'Fin de semana', days: [5, 6, 7] },
+];
+const pct = (h: number) => (h / 24) * 100;
+---
+
+<section id="horarios" class="hours dark" aria-labelledby="hours-title">
+  <div class="fluted" aria-hidden="true"><img class="bg-photo" src="/media/fotos/tabata-andrea-2.webp" alt="" width="1440" height="1800" loading="lazy" data-bg-photo /></div>
+
+  <div class="container-x head">
+    <h2 id="hours-title" class="h-section" data-reveal>Horarios de atención</h2>
+    <p class="lede" data-reveal>
+      Atendemos de lunes a viernes de 5:00 a.m. a 11:00 p.m.; sábados de 8:00 a.m. a 3:00 p.m.; y domingos y festivos de 9:00 a.m. a 2:00 p.m.
+    </p>
+    <p class="status-line" data-reveal><span class="dot" aria-hidden="true"></span><span data-open-status>Abierto los 7 días</span></p>
+  </div>
+
+  <div class="container-x explorer" data-hours>
+    <div class="picker">
+      {groups.map((g) => (
+        <div class="pick-group">
+          <p class="pick-label">{g.label}</p>
+          <div class="pick-chips">
+            {g.days.map((d) => (
+              <button type="button" class="chip" aria-pressed="false" data-day={d}>{hours[d].day}</button>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="day-card" aria-live="polite">
+      <p class="day-kicker" data-d-kicker>Horario</p>
+      <p class="day-name" data-d-name>{hours[0].day}</p>
+      <p class="day-time tabular" data-d-time>{fmtHour(hours[0].open)} – {fmtHour(hours[0].close)}</p>
+
+      <div class="timeline" aria-hidden="true">
+        <div class="tl-track">
+          <span class="tl-open" data-d-bar style={`left:${pct(hours[0].open)}%;width:${pct(hours[0].close - hours[0].open)}%`}></span>
+          <span class="tl-now" data-d-now hidden></span>
+        </div>
+        <div class="tl-scale tabular"><span>12 a.m.</span><span>6 a.m.</span><span>12 p.m.</span><span>6 p.m.</span><span>12 a.m.</span></div>
+      </div>
+
+      <div class="day-nav">
+        <button type="button" class="round" aria-label="Día anterior" data-d-prev>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3.5M7.5 4 3.5 8l4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        </button>
+        <button type="button" class="btn btn--light" data-d-next>Día siguiente <Arrow /></button>
+        <span class="day-count tabular" data-d-count>1 de 8</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="container-x week" data-reveal>
+    <p class="week-label">Toda la semana</p>
+    <ul class="week-list tabular">
+      {hours.map((h) => (
+        <li><span>{h.day}</span><span>{fmtHour(h.open)} – {fmtHour(h.close)}</span></li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<script>
+  import { hours, fmtHour } from '../data/gym';
+  import { paintStatus } from '../scripts/status';
+
+  const s = paintStatus();
+  const root = document.querySelector<HTMLElement>('[data-hours]');
+  if (root) {
+    const chips = [...root.querySelectorAll<HTMLButtonElement>('[data-day]')];
+    const $ = (q: string) => root.querySelector<HTMLElement>(q)!;
+    let current = s.index;
+
+    const show = (i: number) => {
+      current = (i + hours.length) % hours.length;
+      const h = hours[current];
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(Number(c.dataset.day) === current)));
+      $('[data-d-kicker]').textContent =
+        current === s.index ? (s.holiday ? `Hoy · ${s.holiday}` : 'Hoy') : 'Horario';
+      $('[data-d-name]').textContent = h.day;
+      $('[data-d-time]').textContent = `${fmtHour(h.open)} – ${fmtHour(h.close)}`;
+      $('[data-d-count]').textContent = `${current + 1} de ${hours.length}`;
+      const bar = $('[data-d-bar]');
+      bar.style.left = `${(h.open / 24) * 100}%`;
+      bar.style.width = `${((h.close - h.open) / 24) * 100}%`;
+      const now = $('[data-d-now]');
+      now.hidden = current !== s.index;
+      now.style.left = `${(s.hour / 24) * 100}%`;
+    };
+    root.addEventListener('click', (e) => {
+      const chip = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-day]');
+      if (chip) show(Number(chip.dataset.day));
+    });
+    $('[data-d-next]').addEventListener('click', () => show(current + 1));
+    $('[data-d-prev]').addEventListener('click', () => show(current - 1));
+    show(current);
+  }
+</script>
+
+<style>
+  .hours {
+    padding: 150px 0 140px;
+  }
+  .head {
+    text-align: center;
+  }
+  .head .lede {
+    margin-top: 22px;
+  }
+  .status-line {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 26px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1px solid rgb(255 255 255 / 0.14);
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-orange);
+    box-shadow: 0 0 0 4px rgb(247 147 30 / 0.25);
+  }
+  .explorer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: 40px;
+    align-items: start;
+    margin-top: 72px;
+  }
+  .pick-group + .pick-group {
+    margin-top: 24px;
+  }
+  .pick-label,
+  .week-label {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-mute-dark);
+  }
+  .pick-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .pick-link {
+    margin-top: 32px;
+  }
+  .day-card {
+    padding: 28px;
+    border-radius: 20px;
+    border: 1px solid rgb(255 255 255 / 0.12);
+    background: rgb(26 26 26 / 0.72);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+  .day-kicker {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-orange);
+  }
+  .day-name {
+    margin-top: 6px;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .day-time {
+    font-size: 18px;
+    color: var(--color-mute-dark);
+  }
+  .timeline {
+    margin-top: 28px;
+  }
+  .tl-track {
+    position: relative;
+    height: 40px;
+    border-radius: 10px;
+    background: rgb(255 255 255 / 0.06);
+  }
+  .tl-open {
+    position: absolute;
+    top: 6px;
+    bottom: 6px;
+    border-radius: 7px;
+    background: var(--color-orange);
+    transition: left 420ms var(--ease-in-out-strong), width 420ms var(--ease-in-out-strong);
+  }
+  .tl-now {
+    position: absolute;
+    top: -4px;
+    bottom: -4px;
+    width: 3px;
+    margin-left: -1.5px;
+    border-radius: 2px;
+    background: #fff;
+  }
+  .tl-scale {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+    font-size: 11px;
+    color: var(--color-mute-dark);
+  }
+  .day-nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 28px;
+  }
+  .round {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgb(255 255 255 / 0.2);
+    transition: transform 140ms var(--ease-out-strong);
+  }
+  .round:active {
+    transform: scale(0.95);
+  }
+  .round svg {
+    width: 16px;
+    height: 16px;
+  }
+  .day-count {
+    margin-left: auto;
+    font-size: 12px;
+    color: var(--color-mute-dark);
+  }
+  .week {
+    margin-top: 72px;
+  }
+  .week-list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px 32px;
+    margin-top: 14px;
+    font-size: 14px;
+  }
+  .week-list li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgb(255 255 255 / 0.1);
+  }
+  .week-list li span:first-child {
+    color: var(--color-mute-dark);
+  }
+
+  @media (max-width: 899px) {
+    .hours {
+      padding: 120px 0 100px;
+    }
+    .explorer {
+      grid-template-columns: 1fr;
+      gap: 32px;
+      margin-top: 48px;
+    }
+    .week-list {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 480px) {
+    .week-list {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

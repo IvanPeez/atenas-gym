@@ -1,0 +1,28 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import Plans from '../components/Plans.astro';
+import Hours from '../components/Hours.astro';
+import Community from '../components/Community.astro';
+import Features from '../components/Features.astro';
+import Visit from '../components/Visit.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout>
+  <Nav />
+  <main id="contenido">
+    <Hero />
+    <Plans />
+    <Hours />
+    <Community />
+    <Features />
+    <Visit />
+  </main>
+  <Footer />
+</Layout>
+
+<script>
+  import '../scripts/motion';
+</script>

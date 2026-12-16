@@ -1,0 +1,117 @@
+---
+// Cifras reales del gym. Cada dígito se dibuja como una columna 0–9 que rueda hasta su valor.
+const figures = [
+  { prefix: '', value: '18', suffix: 'H', label: 'Abiertos de lunes a viernes' },
+  { prefix: '', value: '7', suffix: '', label: 'Días a la semana' },
+  { prefix: '', value: '5', suffix: 'AM', label: 'Abrimos entre semana' },
+  { prefix: '$', value: '13', suffix: 'K', label: 'La entrada por un día' },
+  { prefix: '$', value: '1918', suffix: '', label: 'Por día en el plan anual' },
+  { prefix: '', value: '10', suffix: '', label: 'Planes para elegir' },
+];
+const digits = [...'0123456789'];
+const pretty = (v: string) => (v.length === 4 ? `${v[0]}.${v.slice(1)}` : v);
+---
+
+<section class="figures-wrap" data-circle>
+  <div class="figures wrap" aria-labelledby="figures-title">
+    <h2 id="figures-title" class="label">En cifras</h2>
+    <ol class="fig-grid">
+      {figures.map((f, i) => (
+        <li class="fig" data-fig>
+          <span class="fig-index">{i + 1}.</span>
+          <p class="fig-number tabular" aria-label={`${f.prefix}${pretty(f.value)}${f.suffix}`}>
+            <span aria-hidden="true" class="fig-row">
+              {f.prefix}
+              {[...f.value].map((d, k) => (
+                <>
+                  {f.value.length === 4 && k === 1 && <span>.</span>}
+                  <span class="reel" data-digit={d}>
+                    <span class="reel-strip" style={`--d:${d}`}>
+                      {digits.map((n) => <span>{n}</span>)}
+                    </span>
+                  </span>
+                </>
+              ))}
+              {f.suffix}
+            </span>
+          </p>
+          <span class="fig-label">{f.label}</span>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .figures-wrap {
+    background: var(--color-black);
+  }
+  .figures {
+    padding-top: 96px;
+    padding-bottom: 160px;
+    background: var(--color-night);
+  }
+  .fig-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 40px;
+  }
+  .fig {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 260px;
+    padding: 24px;
+    border-radius: 6px;
+    background: var(--color-card);
+  }
+  .fig-index {
+    font-size: 20px;
+    color: var(--color-orange);
+  }
+  .fig-number {
+    align-self: flex-end;
+    font-size: clamp(64px, 6.4vw, 104px);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  .fig-row {
+    display: inline-flex;
+    align-items: flex-start;
+  }
+  .reel {
+    display: inline-block;
+    height: 1em;
+    overflow: hidden;
+  }
+  .reel-strip {
+    display: flex;
+    flex-direction: column;
+    transform: translateY(calc(var(--d) * -1em));
+  }
+  .reel-strip span {
+    height: 1em;
+  }
+  .fig-label {
+    align-self: flex-end;
+    font-size: 20px;
+    font-weight: 300;
+    color: var(--color-mute);
+  }
+  @media (max-width: 899px) {
+    .figures {
+      padding-top: 72px;
+      padding-bottom: 112px;
+    }
+    .fig-grid {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .fig {
+      min-height: 190px;
+    }
+  }
+</style>

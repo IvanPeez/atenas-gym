@@ -1,0 +1,193 @@
+---
+import { hours } from '../data/gym';
+
+const t = (h: number) => `${String(h).padStart(2, '0')}:00`;
+---
+
+<section id="horarios" class="sec" aria-labelledby="hours-title">
+  <div class="container-x">
+    <div class="sec-head">
+      <div>
+        <p class="mono sec-num" data-reveal><b>02</b> — Horarios</p>
+        <h2 id="hours-title" class="display h-section" data-split>
+          <span class="line"><span>Abierto toda</span></span>
+          <span class="line"><span>la semana</span></span>
+        </h2>
+      </div>
+      <div class="side" data-reveal>
+        <p class="sec-side">Horario continuo, sin cierre al mediodía. Los festivos atendemos en el mismo horario de los domingos.</p>
+        <p class="status mono"><span class="dot" aria-hidden="true"></span><span data-open-status>Abierto los 7 días</span></p>
+      </div>
+    </div>
+
+    <ol class="sched" data-rows>
+      {hours.map((h, i) => (
+        <li class="row" data-row={i}>
+          <div class="day">
+            <span class="display name">{h.day}</span>
+            <span class="mono badge" data-badge hidden>Hoy</span>
+          </div>
+          <span class="mono time tabular">{t(h.open)} – {t(h.close)}</span>
+          <div class="bar">
+            <div class="segs" data-segs aria-hidden="true">
+              {Array.from({ length: 24 }, (_, x) => <i class={x >= h.open && x < h.close ? 'on' : ''}></i>)}
+            </div>
+          </div>
+          <span class="mono dur tabular">{h.close - h.open} h</span>
+        </li>
+      ))}
+    </ol>
+    <div class="scale mono muted" aria-hidden="true">
+      <span></span><span></span>
+      <div><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+      <span></span>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { paintStatus } from '../scripts/status';
+
+  const s = paintStatus();
+  const row = document.querySelector<HTMLElement>(`[data-row="${s.index}"]`);
+  if (row) {
+    row.classList.add('is-today');
+    const badge = row.querySelector<HTMLElement>('[data-badge]')!;
+    badge.hidden = false;
+    badge.textContent = s.holiday ? `Hoy · ${s.holiday}` : 'Hoy';
+    row.querySelectorAll('.segs i')[Math.floor(s.hour)]?.classList.add('now');
+  }
+</script>
+
+<style>
+  .sec {
+    padding: 140px 0;
+    background: var(--color-night-2);
+  }
+  .side {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    align-items: flex-start;
+  }
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid rgb(247 147 30 / 0.4);
+    color: var(--color-orange);
+    font-size: 11px;
+  }
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--color-orange);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    50% {
+      opacity: 0.3;
+    }
+  }
+
+  .sched {
+    margin-top: 64px;
+    border-top: 1px solid var(--color-line);
+  }
+  .row,
+  .scale {
+    display: grid;
+    grid-template-columns: minmax(180px, 1.2fr) 150px minmax(0, 3fr) 56px;
+    align-items: center;
+    gap: 24px;
+  }
+  .row {
+    position: relative;
+    padding: 18px 16px;
+    border-bottom: 1px solid var(--color-line);
+    transition: background-color 200ms ease;
+  }
+  .row.is-today {
+    background: var(--color-card);
+  }
+  .row.is-today::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 12px;
+    bottom: 12px;
+    width: 3px;
+    border-radius: 2px;
+    background: var(--color-orange);
+  }
+  .day {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .name {
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1;
+  }
+  .badge {
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--color-orange);
+    color: var(--color-night);
+    font-size: 10px;
+  }
+  .time {
+    font-size: 13px;
+    color: #d8d4cd;
+  }
+  .dur {
+    font-size: 12px;
+    text-align: right;
+    color: var(--color-mute);
+  }
+  .bar .segs {
+    height: 18px;
+  }
+  .scale {
+    padding: 10px 16px 0;
+    font-size: 10px;
+  }
+  .scale div {
+    display: flex;
+    justify-content: space-between;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .row:hover {
+      background: var(--color-card);
+    }
+  }
+
+  @media (max-width: 899px) {
+    .sec {
+      padding: 100px 0;
+    }
+    .sched {
+      margin-top: 44px;
+    }
+    .row {
+      grid-template-columns: 1fr auto;
+      gap: 12px 16px;
+      padding: 16px 12px;
+    }
+    .bar {
+      grid-column: 1 / -1;
+    }
+    .dur,
+    .scale {
+      display: none;
+    }
+    .name {
+      font-size: 28px;
+    }
+  }
+</style>

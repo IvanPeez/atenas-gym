@@ -1,0 +1,239 @@
+---
+import Arrow from './Arrow.astro';
+import { hours, url } from '../data/gym';
+
+const stats = [
+  { value: '5–11', label: 'Lunes a viernes' },
+  { value: '18', unit: 'h', label: 'De servicio diario', count: 18 },
+  { value: '7', label: 'Días a la semana', count: 7 },
+  { value: 'Cra 15', label: '#39-57 · Cali' },
+];
+const mon = hours[0];
+---
+
+<section id="top" class="hero" aria-labelledby="hero-title">
+  <div class="media" aria-hidden="true">
+    <video class="bw" src={url('/media/video/sede-loop.mp4')} poster={url('/media/video/sede-loop-poster.jpg')} autoplay muted loop playsinline preload="auto" data-bg-photo></video>
+  </div>
+
+  <div class="container-x inner">
+    <h1 id="hero-title" class="display h-hero" data-split>
+      <span class="sr-only">Atenas Gym: Entrena. Evoluciona. Supérate.</span>
+      <span class="line" aria-hidden="true"><span>Entrena.</span></span>
+      <span class="line" aria-hidden="true"><span>Evoluciona.</span></span>
+      <span class="line" aria-hidden="true"><span class="accent">Supérate.</span></span>
+    </h1>
+
+    <div class="lower">
+      <div class="copy" data-hero-fade>
+        <p class="lede">
+          Donde la disciplina se convierte en resultados. Zona de pesas, máquinas, clases grupales y acompañamiento durante tu proceso, en la Carrera 15 de Cali.
+        </p>
+        <div class="actions">
+          <a class="btn" href="#planes">Ver planes <Arrow /></a>
+          <a class="btn btn--ghost" href="#sede">Conocer la sede</a>
+        </div>
+      </div>
+
+      <aside class="today card" aria-label="Horario de hoy" data-hero-fade data-today>
+        <div class="t-top">
+          <span class="mono muted" data-t-label>Hoy · Lunes</span>
+          <span class="mono muted">Horario</span>
+        </div>
+        <div class="t-times display tabular">
+          <div><span data-t-open>{String(mon.open).padStart(2, '0')}:00</span><small class="mono">Abre</small></div>
+          <span class="t-dash">—</span>
+          <div><span data-t-close>{mon.close}:00</span><small class="mono">Cierra</small></div>
+        </div>
+        <div class="segs" data-segs data-t-segs aria-hidden="true">
+          {Array.from({ length: 24 }, (_, h) => <i class={h >= mon.open && h < mon.close ? 'on' : ''}></i>)}
+        </div>
+        <div class="t-scale mono muted" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+        <div class="t-foot">
+          <span class="mono muted">Estado</span>
+          <span class="mono t-state" data-open-status>Abierto los 7 días</span>
+        </div>
+      </aside>
+    </div>
+
+    <dl class="stats">
+      {stats.map((s) => (
+        <div data-hero-fade>
+          <dt class="mono muted">{s.label}</dt>
+          <dd class="display tabular">
+            {s.count ? <span data-count={s.count}>{s.value}</span> : s.value}{s.unit && <small>{s.unit}</small>}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>
+
+<script>
+  import { hours } from '../data/gym';
+  import { openStatus } from '../scripts/status';
+
+  const card = document.querySelector<HTMLElement>('[data-today]');
+  if (card) {
+    const s = openStatus();
+    const h = hours[s.index];
+    const pad = (n: number) => String(n).padStart(2, '0') + ':00';
+    card.querySelector('[data-t-label]')!.textContent = s.holiday ? `Hoy · Festivo` : `Hoy · ${h.day}`;
+    card.querySelector('[data-t-open]')!.textContent = pad(h.open);
+    card.querySelector('[data-t-close]')!.textContent = pad(h.close);
+    card.querySelectorAll('[data-t-segs] i').forEach((seg, i) => {
+      seg.className = i >= h.open && i < h.close ? 'on' : '';
+      if (i === Math.floor(s.hour)) seg.classList.add('now');
+    });
+  }
+</script>
+
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    min-height: 100svh;
+    padding: 150px 0 40px;
+    overflow: clip;
+  }
+  .media {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+  .media video {
+    position: absolute;
+    inset: -6% 0;
+    width: 100%;
+    height: 112%;
+    object-fit: cover;
+    filter: grayscale(1) contrast(1.1) brightness(0.5);
+  }
+  .media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, rgb(26 26 26 / 0.92) 0%, rgb(26 26 26 / 0.55) 55%, rgb(26 26 26 / 0.3) 100%),
+      linear-gradient(0deg, var(--color-night) 0%, transparent 35%);
+  }
+  .inner {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100svh - 190px);
+  }
+  .lower {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+    align-items: end;
+    gap: 32px;
+    margin-top: auto;
+    padding-top: 48px;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+  }
+
+  .today {
+    padding: 22px 24px;
+    background: rgb(20 20 20 / 0.78);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+  .t-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 11px;
+  }
+  .t-foot {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--color-line);
+    font-size: 11px;
+  }
+  .t-state {
+    color: var(--color-orange);
+    text-align: right;
+  }
+  .t-times {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin: 14px 0 18px;
+    font-size: 64px;
+    line-height: 0.9;
+  }
+  .t-times div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .t-times small {
+    font-size: 10px;
+    color: var(--color-mute);
+  }
+  .t-dash {
+    color: var(--color-mute);
+  }
+  .t-scale {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+    font-size: 10px;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid var(--color-line);
+  }
+  .stats div {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 8px;
+  }
+  .stats dt {
+    font-size: 11px;
+  }
+  .stats dd {
+    font-size: clamp(40px, 4.4vw, 60px);
+    font-weight: 700;
+    line-height: 0.9;
+  }
+  .stats small {
+    font-size: 0.5em;
+    margin-left: 2px;
+    color: var(--color-orange);
+  }
+
+  @media (max-width: 899px) {
+    .hero {
+      padding-top: 130px;
+    }
+    .lower {
+      grid-template-columns: 1fr;
+    }
+    .stats {
+      grid-template-columns: 1fr 1fr;
+      gap: 24px 16px;
+    }
+  }
+  @media (max-width: 480px) {
+    .actions .btn {
+      flex: 1 1 100%;
+    }
+    .t-times {
+      font-size: 52px;
+    }
+  }
+</style>

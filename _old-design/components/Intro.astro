@@ -1,0 +1,134 @@
+---
+const lines = [
+  'En la Carrera 15 se entrena',
+  'desde las cinco de la mañana',
+  'hasta que Cali se va a dormir.',
+];
+---
+
+<section id="contenido" data-chapter="ink" class="intro shell" aria-labelledby="intro-title">
+  <h2 id="intro-title" class="sr-only">Quiénes somos</h2>
+  <div class="intro-grid">
+    <p class="stair" data-stair>
+      {lines.map((line, i) => (
+        <span class="stair-line" style={`--step:${i}`}>
+          <span class="stair-inner">{line}</span>
+        </span>
+      ))}
+    </p>
+
+    <div class="intro-photos">
+      <figure class="intro-photo" data-parallax="-6">
+        <img src="/img/reel-fachada.jpg" alt="Fachada de ladrillo de Atenas Gym sobre la Carrera 15, con el letrero naranja" width="360" height="640" loading="lazy" />
+      </figure>
+      <figure class="intro-photo" data-parallax="6">
+        <img src="/img/reel-equipo.jpg" alt="Un socio entrenando press de hombros en la máquina, con la sala de pesas detrás" width="360" height="640" loading="lazy" />
+      </figure>
+    </div>
+
+    <p class="intro-note" data-reveal>
+      Atenas Gym, Cali. Pesas, máquinas y una comunidad que se hace llamar Familia Atenas.
+    </p>
+  </div>
+</section>
+
+<style>
+  .intro {
+    background: var(--color-ink);
+    color: var(--color-paper);
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    padding-block: 160px 120px;
+  }
+  .intro-grid {
+    position: relative;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 0 24px;
+    align-items: start;
+  }
+  .stair {
+    grid-column: 1 / span 6;
+    align-self: center;
+    font-weight: 800;
+    font-size: clamp(28px, 2.5vw, 36px);
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+  }
+  .stair-line {
+    display: block;
+    padding-left: calc(var(--step) * 3.2vw);
+    overflow: clip;
+    overflow-clip-margin: 0.1em;
+  }
+  .stair-inner {
+    display: inline-block;
+  }
+  .stair-line:nth-child(even) {
+    color: var(--color-orange);
+  }
+  .intro-photos {
+    grid-column: 7 / -1;
+    grid-row: 1 / span 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+  .intro-photo {
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    background: var(--color-smoke);
+  }
+  .intro-photo:last-child {
+    margin-top: 96px;
+  }
+  .intro-photo img {
+    width: 100%;
+    height: 116%;
+    object-fit: cover;
+    object-position: center 40%;
+  }
+  .intro-note {
+    grid-column: 1 / span 4;
+    grid-row: 2;
+    align-self: end;
+    margin-top: 48px;
+    font-size: 16px;
+    line-height: 1.5;
+    max-width: 36ch;
+  }
+
+  @media (max-width: 900px) {
+    .intro {
+      padding-block: 120px 96px;
+    }
+    .intro-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 0 12px;
+    }
+    .stair {
+      grid-column: 1 / -1;
+      font-size: 24px;
+    }
+    .stair-line {
+      padding-left: calc(var(--step) * 4vw);
+    }
+    .intro-photos {
+      grid-column: 1 / -1;
+      grid-row: auto;
+      margin-top: 48px;
+      gap: 12px;
+    }
+    .intro-photo:last-child {
+      margin-top: 48px;
+    }
+    .intro-note {
+      grid-column: 1 / -1;
+      grid-row: auto;
+      margin-top: 40px;
+    }
+  }
+</style>

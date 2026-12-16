@@ -1,0 +1,321 @@
+---
+import { plans, extras, cop, gym, waLink } from '../data/gym';
+
+const dayPrice = plans[0].price;
+const enriched = plans.map((p, i) => {
+  const perDay = Math.round(p.price / p.days);
+  const saving = dayPrice * p.days - p.price;
+  // Alturas en escalera: el plan más largo es literalmente el más alto.
+  const height = 300 + i * 46;
+  return { ...p, perDay, saving, height };
+});
+const initial = enriched.find((p) => p.id === 'mes')!;
+---
+
+<section id="planes" data-chapter="paper" class="plans shell" aria-labelledby="planes-title">
+  <div class="plans-top">
+    <h2 id="planes-title" class="display plans-title" data-reveal>Planes<br />2026</h2>
+
+    <div class="readout" aria-live="polite" data-reveal>
+      <p class="readout-name" data-readout-name>{initial.name}</p>
+      <p class="readout-price display tabular" data-readout-price>{cop(initial.price)}</p>
+      <p class="readout-detail">
+        <span data-readout-perday>Te sale a {cop(initial.perDay)} por día</span>
+        <span data-readout-saving>· ahorras {cop(initial.saving)} frente a pagar día a día</span>
+      </p>
+      <div class="readout-actions">
+        <a class="btn" data-readout-wa href={waLink(`Hola Atenas Gym, quiero el plan ${initial.name} (${cop(initial.price)}).`)} target="_blank" rel="noopener">
+          Separar por WhatsApp
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>
+        </a>
+        <a class="link-ink readout-link" href={gym.maps} target="_blank" rel="noopener">O pagarlo en la sede</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="steps" role="radiogroup" aria-label="Elige un plan" data-steps>
+    {enriched.map((p) => (
+      <button
+        type="button"
+        role="radio"
+        class="step"
+        style={`--h:${p.height}px`}
+        aria-checked={p.id === initial.id ? 'true' : 'false'}
+        tabindex={p.id === initial.id ? 0 : -1}
+        data-plan={p.id}
+        data-name={p.name}
+        data-price={p.price}
+        data-perday={p.perDay}
+        data-saving={p.saving}
+      >
+        <span class="step-body">
+          <span class="step-name">{p.name}</span>
+          <span class="step-price tabular">{cop(p.price)}</span>
+          {p.days > 1 && <span class="step-note tabular">{cop(p.perDay)} / día</span>}
+        </span>
+        <span class="step-strip">{p.id === initial.id ? 'Elegido' : 'Elegir'}</span>
+      </button>
+    ))}
+  </div>
+
+  <ul class="extras">
+    {extras.map((e) => (
+      <li class="extra" data-reveal>
+        <span class="extra-name">{e.name}</span>
+        <span class="extra-note">{e.note}</span>
+        <span class="extra-price display-narrow tabular">{cop(e.price)}{e.name === 'Plan pareja' ? ' c/u' : ''}</span>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<script>
+  import { cop, waLink } from '../data/gym';
+
+  const group = document.querySelector<HTMLElement>('[data-steps]');
+  if (group) {
+    const buttons = [...group.querySelectorAll<HTMLButtonElement>('.step')];
+    const $ = (s: string) => document.querySelector<HTMLElement>(s)!;
+    const name = $('[data-readout-name]');
+    const price = $('[data-readout-price]');
+    const perday = $('[data-readout-perday]');
+    const saving = $('[data-readout-saving]');
+    const wa = document.querySelector<HTMLAnchorElement>('[data-readout-wa]')!;
+
+    const select = (btn: HTMLButtonElement, focus = false) => {
+      buttons.forEach((b) => {
+        const on = b === btn;
+        b.setAttribute('aria-checked', String(on));
+        b.tabIndex = on ? 0 : -1;
+        b.querySelector('.step-strip')!.textContent = on ? 'Elegido' : 'Elegir';
+      });
+      const d = btn.dataset;
+      const p = Number(d.price);
+      const days = Number(d.saving) > 0;
+      name.textContent = d.name!;
+      price.textContent = cop(p);
+      perday.textContent = days ? `Te sale a ${cop(Number(d.perday))} por día` : 'Una entrada para probar el gym';
+      saving.textContent = days ? `· ahorras ${cop(Number(d.saving))} frente a pagar día a día` : '';
+      wa.href = waLink(`Hola Atenas Gym, quiero el plan ${d.name} (${cop(p)}).`);
+      price.animate(
+        [{ opacity: 0.4, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }],
+        { duration: 220, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' },
+      );
+      if (focus) btn.focus();
+    };
+
+    group.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('.step');
+      if (btn) select(btn);
+    });
+    group.addEventListener('keydown', (e) => {
+      const i = buttons.indexOf(document.activeElement as HTMLButtonElement);
+      if (i < 0) return;
+      const next = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      if (!next) return;
+      e.preventDefault();
+      select(buttons[(i + next + buttons.length) % buttons.length], true);
+    });
+  }
+</script>
+
+<style>
+  .plans {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    padding-block: 160px 160px;
+  }
+  .plans-top {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 24px;
+    align-items: start;
+  }
+  .plans-title {
+    grid-column: 1 / span 5;
+    font-size: clamp(56px, 7.4vw, 120px);
+  }
+  .readout {
+    grid-column: 7 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .readout-name {
+    font-size: 20px;
+    font-weight: 800;
+  }
+  .readout-price {
+    font-size: clamp(52px, 6vw, 96px);
+    display: inline-block;
+  }
+  .readout-detail {
+    font-size: 18px;
+    max-width: 40ch;
+  }
+  .readout-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 24px;
+    margin-top: 20px;
+    --btn-bg: var(--color-ink);
+    --btn-ink: var(--color-paper);
+  }
+  .readout-link {
+    font-weight: 700;
+    text-decoration-line: underline;
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    align-items: end;
+    gap: 8px;
+    margin-top: 72px;
+  }
+  .step {
+    --tile: var(--color-stone);
+    --tile-ink: var(--color-ink);
+    --strip: #d2cec6;
+    height: var(--h);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: left;
+    background: var(--tile);
+    color: var(--tile-ink);
+    cursor: pointer;
+    transform-origin: bottom;
+    transition:
+      background-color 220ms ease,
+      color 220ms ease,
+      transform 160ms var(--ease-out-strong);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .step:nth-child(n + 4) {
+    --tile: var(--color-char);
+    --tile-ink: var(--color-paper);
+    --strip: var(--color-ink);
+  }
+  .step[aria-checked='true'] {
+    --tile: var(--color-orange);
+    --tile-ink: var(--color-ink);
+    --strip: var(--color-orange-3);
+  }
+  .step:active {
+    transform: scale(0.98);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .step[aria-checked='false']:hover .step-strip {
+      background: var(--color-orange);
+      color: var(--color-ink);
+    }
+  }
+  .step-body {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 20px 18px;
+  }
+  .step-name {
+    font-size: 18px;
+    font-weight: 800;
+  }
+  .step-price {
+    font-weight: 900;
+    font-stretch: 82%;
+    font-variation-settings: "wdth" 82;
+    font-size: clamp(24px, 2.2vw, 34px);
+    line-height: 1;
+  }
+  .step-note {
+    font-size: 15px;
+  }
+  .step-strip {
+    display: flex;
+    align-items: center;
+    height: 56px;
+    padding: 0 18px;
+    font-size: 16px;
+    font-weight: 800;
+    background: var(--strip);
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  .extras {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .extra {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+    gap: 4px 24px;
+    padding: 28px;
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .extra:last-child {
+    background: var(--color-orange);
+    color: var(--color-ink);
+  }
+  .extra-name {
+    font-size: 22px;
+    font-weight: 800;
+  }
+  .extra-note {
+    grid-row: 2;
+    font-size: 16px;
+  }
+  .extra-price {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+    align-self: center;
+    font-size: clamp(32px, 3.4vw, 52px);
+    font-weight: 900;
+  }
+
+  @media (max-width: 1023px) {
+    .plans {
+      padding-block: 120px;
+    }
+    .plans-top {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+    .plans-title,
+    .readout {
+      grid-column: 1 / -1;
+    }
+    .plans-title {
+      font-size: 15vw;
+    }
+    .steps {
+      margin-top: 48px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: stretch;
+    }
+    .step {
+      height: auto;
+      min-height: 0;
+    }
+    .extras {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 480px) {
+    .extra {
+      grid-template-columns: 1fr;
+    }
+    .extra-price {
+      grid-row: 2;
+      grid-column: 1;
+    }
+    .extra-note {
+      grid-row: 3;
+    }
+  }
+</style>

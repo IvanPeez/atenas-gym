@@ -1,0 +1,114 @@
+---
+import Arrow from './Arrow.astro';
+
+const facts = [
+  { label: 'Horario', value: 'Lunes a viernes, 5:00 a.m. – 11:00 p.m.' },
+  { label: 'Ubicación', value: 'Carrera 15 #39-57, Cali' },
+  { label: 'Parqueadero', value: 'Exclusivo, acceso por la Calle 40' },
+];
+---
+
+<section id="top" class="hero dark" aria-labelledby="hero-title">
+  <div class="fluted" aria-hidden="true">
+    <video class="bg-photo" src="/media/video/sede-loop.mp4" poster="/media/video/sede-loop-poster.jpg" autoplay muted loop playsinline preload="auto" data-bg-photo></video>
+  </div>
+
+  <div class="hero-copy container-x">
+    <h1 id="hero-title" class="h-display" data-hero-line>
+      <span class="sr-only">Atenas Gym: </span>Entrena. Evoluciona.<br /><span class="accent">Supérate.</span>
+    </h1>
+    <p class="lede hero-lede" data-hero-line>
+      Donde la disciplina se convierte en resultados. Gimnasio en Cali con zona de pesas, máquinas, clases grupales y acompañamiento durante tu proceso.
+    </p>
+    <div class="hero-actions" data-hero-line>
+      <a class="btn btn--light" href="#planes">Ver planes <Arrow /></a>
+      <a class="hero-link" href="#sede">Conocer la sede</a>
+    </div>
+  </div>
+
+  <dl class="hero-facts container-x" data-hero-facts>
+    {facts.map((f) => (
+      <div>
+        <dt>{f.label}</dt>
+        <dd>{f.value}</dd>
+      </div>
+    ))}
+  </dl>
+</section>
+
+<style>
+  .hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 100svh;
+    padding-top: 160px;
+    text-align: center;
+  }
+  .hero-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .hero-copy .h-display {
+    max-width: 13em;
+  }
+  .accent {
+    color: var(--color-orange);
+  }
+  .hero-lede {
+    margin-top: 22px;
+    font-size: 17px;
+    color: #d9d9d9;
+    max-width: 54ch;
+  }
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    margin-top: 30px;
+  }
+  .hero-link {
+    font-size: 14px;
+    font-weight: 700;
+    border-bottom: 1.5px solid rgb(255 255 255 / 0.5);
+  }
+  .hero-facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 72px;
+    margin-bottom: 32px;
+    text-align: left;
+  }
+  .hero-facts div {
+    padding: 16px 20px;
+    border-radius: 16px;
+    border: 1px solid rgb(255 255 255 / 0.12);
+    background: rgb(26 26 26 / 0.6);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+  .hero-facts dt {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-orange);
+  }
+  .hero-facts dd {
+    margin-top: 4px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  @media (max-width: 767px) {
+    .hero {
+      padding-top: 130px;
+    }
+    .hero-facts {
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-top: 56px;
+    }
+  }
+</style>

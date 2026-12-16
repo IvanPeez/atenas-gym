@@ -1,0 +1,177 @@
+---
+import Arrow from './Arrow.astro';
+import { gym } from '../data/gym';
+
+const links = [
+  { href: '#planes', label: 'Planes' },
+  { href: '#horarios', label: 'Horarios' },
+  { href: '#comunidad', label: 'Comunidad' },
+  { href: '#sede', label: 'Sede' },
+];
+---
+
+<header class="nav-wrap" data-nav>
+  <div class="nav">
+    <a href="#top" class="brand" aria-label="Atenas Gym, ir al inicio">
+      <img src="/media/logo/atenas-gym.svg" alt="Atenas Gym" width="118" height="15" />
+    </a>
+
+    <nav aria-label="Principal" class="links">
+      {links.map((l) => <a href={l.href}>{l.label}</a>)}
+    </nav>
+
+    <div class="actions">
+      <a class="btn nav-btn" href={gym.maps} target="_blank" rel="noopener">Cómo llegar <Arrow /></a>
+      <button type="button" class="burger" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
+        <span></span><span></span>
+      </button>
+    </div>
+
+    <nav id="menu" class="menu" aria-label="Menú móvil" hidden>
+      {links.map((l) => <a href={l.href}>{l.label}</a>)}
+      <a href={gym.whatsapp} target="_blank" rel="noopener">WhatsApp</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const wrap = document.querySelector<HTMLElement>('[data-nav]')!;
+  const burger = wrap.querySelector<HTMLButtonElement>('.burger')!;
+  const menu = wrap.querySelector<HTMLElement>('.menu')!;
+
+  const setOpen = (open: boolean) => {
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    menu.hidden = !open;
+    wrap.toggleAttribute('data-open', open);
+  };
+  burger.addEventListener('click', () => setOpen(menu.hidden));
+  menu.addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).closest('a')) setOpen(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !menu.hidden) {
+      setOpen(false);
+      burger.focus();
+    }
+  });
+</script>
+
+<style>
+  .nav-wrap {
+    position: fixed;
+    top: 12px;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding-inline: 16px;
+  }
+  .nav {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 16px;
+    width: min(100%, 1000px);
+    margin-inline: auto;
+    min-height: 52px;
+    padding: 6px 6px 6px 16px;
+    border-radius: 999px;
+    border: 1px solid rgb(255 255 255 / 0.12);
+    background: rgb(26 26 26 / 0.72);
+    color: var(--color-ink);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+  }
+  .nav-wrap[data-open] .nav {
+    border-radius: 24px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+  }
+  .brand img {
+    height: 18px;
+    width: auto;
+  }
+  .links {
+    display: flex;
+    gap: 28px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .links a {
+    opacity: 0.8;
+    transition: opacity 180ms ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .links a:hover {
+      opacity: 1;
+    }
+  }
+  .actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 18px;
+  }
+  .nav-btn {
+    min-height: 40px;
+    padding: 0 16px;
+    font-size: 13px;
+  }
+  .nav-btn {
+    --btn-bg: var(--color-orange);
+    --btn-ink: var(--color-night);
+  }
+  .burger {
+    display: none;
+    width: 40px;
+    height: 40px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+  .burger span {
+    width: 18px;
+    height: 1.5px;
+    background: currentColor;
+    transition: transform 280ms var(--ease-out-strong);
+  }
+  .nav-wrap[data-open] .burger span:first-child {
+    transform: translateY(3.25px) rotate(45deg);
+  }
+  .nav-wrap[data-open] .burger span:last-child {
+    transform: translateY(-3.25px) rotate(-45deg);
+  }
+  .menu {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px 4px 16px;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  @media (max-width: 899px) {
+    .nav {
+      grid-template-columns: 1fr auto;
+    }
+    .links {
+      display: none;
+    }
+    .burger {
+      display: flex;
+    }
+    .actions {
+      gap: 4px;
+    }
+  }
+  @media (max-width: 420px) {
+    .nav-btn {
+      display: none;
+    }
+  }
+</style>

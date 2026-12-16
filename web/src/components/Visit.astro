@@ -1,0 +1,117 @@
+---
+import Arrow from './Arrow.astro';
+import { gym, url } from '../data/gym';
+---
+
+<section id="sede" class="sec" aria-labelledby="visit-title">
+  <div class="container-x">
+    <div class="split">
+      <div class="copy">
+        <p class="mono sec-num" data-reveal><b>05</b> — La sede</p>
+        <h2 id="visit-title" class="display h-section" data-split>
+          <span class="line"><span>Visítanos en</span></span>
+          <span class="line"><span>la Carrera 15</span></span>
+        </h2>
+        <p class="lede" data-reveal>
+          Estamos entre las calles 39 y 40, en Cali. Conoce las instalaciones en el recorrido en video o acércate a la sede en nuestro horario de atención.
+        </p>
+        <div class="actions" data-reveal>
+          <a class="btn" href={gym.maps} target="_blank" rel="noopener">Cómo llegar <Arrow /></a>
+        </div>
+      </div>
+
+      <dl class="specs card" data-reveal>
+        <div><dt>Dirección</dt><dd class="mono">Carrera 15 #39-57</dd></div>
+        <div><dt>Ciudad</dt><dd class="mono">Cali, Valle del Cauca</dd></div>
+        <div><dt>Parqueadero</dt><dd class="mono">Exclusivo · Calle 40</dd></div>
+        <div><dt>Teléfono</dt><dd class="mono"><a href="tel:+573113989665">{gym.phone}</a></dd></div>
+        <div><dt>Hoy</dt><dd class="mono accent" data-open-status>Abierto los 7 días</dd></div>
+        <div><dt>Horario completo</dt><dd class="mono"><a class="link-u" href="#horarios">Ver horarios <Arrow /></a></dd></div>
+      </dl>
+    </div>
+
+    <figure class="video" data-reveal>
+      <video
+        src={url('/media/video/recorrido-sede.mp4')}
+        poster={url('/media/video/recorrido-poster.jpg')}
+        controls
+        playsinline
+        preload="none"
+        aria-label="Recorrido en video por la sede de Atenas Gym, desde la Carrera 15 hasta la sala de máquinas"
+      ></video>
+      <figcaption class="chip">Recorrido por la sede · 1 min</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .sec {
+    padding: 140px 0;
+  }
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 520px);
+    align-items: end;
+    gap: 48px;
+  }
+  .copy .lede {
+    margin-top: 28px;
+  }
+  .actions {
+    margin-top: 28px;
+  }
+  .specs {
+    padding: 8px 24px;
+  }
+  .specs div {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .specs div:last-child {
+    border-bottom: 0;
+  }
+  .specs dt {
+    font-size: 14px;
+    color: #d8d4cd;
+  }
+  .specs dd {
+    font-size: 12px;
+    text-align: right;
+  }
+  .specs .link-u {
+    font-size: 12px;
+  }
+  .video {
+    position: relative;
+    margin: 56px 0 0;
+    overflow: hidden;
+    border-radius: 20px;
+    background: var(--color-card);
+  }
+  .video video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+  .video figcaption {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    pointer-events: none;
+  }
+  @media (max-width: 899px) {
+    .sec {
+      padding: 100px 0;
+    }
+    .split {
+      grid-template-columns: 1fr;
+    }
+    .video {
+      margin-top: 32px;
+    }
+  }
+</style>

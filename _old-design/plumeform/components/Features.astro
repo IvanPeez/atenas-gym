@@ -1,0 +1,148 @@
+---
+import { gym } from '../data/gym';
+
+// Íconos de trazo propio, mismo grosor en todos.
+const icons = {
+  weight: 'M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12',
+  machine: 'M5 20V4M5 6h9a3 3 0 0 1 0 6H5M12 12l5 8',
+  clock: 'M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z',
+  pin: 'M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Zm0-9a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z',
+  car: 'M4 16h16M5.5 16l1.6-5.2A1.5 1.5 0 0 1 8.5 9.7h7a1.5 1.5 0 0 1 1.4 1.1L18.5 16M5 16v3h2.5v-3M16.5 16v3H19v-3',
+  team: 'M16 20v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1M9.5 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM21 20v-1a4 4 0 0 0-3-3.9M15 4.1a3.5 3.5 0 0 1 0 6.8',
+};
+const features = [
+  { icon: icons.weight, title: 'Peso libre', text: 'Mancuernas y discos para el entrenamiento de fuerza.' },
+  { icon: icons.machine, title: 'Máquinas', text: 'Equipos guiados de press y poleas para trabajar todos los grupos musculares.' },
+  { icon: icons.clock, title: 'Horario extendido', text: 'Servicio todos los días, incluidos fines de semana y festivos.' },
+  { icon: icons.team, title: 'Acompañamiento', text: 'Acompañamiento durante tu proceso de entrenamiento, desde el primer día.' },
+  { icon: icons.car, title: 'Parqueadero exclusivo', text: 'Parqueadero para usuarios, con acceso por la Calle 40.' },
+  { icon: icons.pin, title: 'Ubicación central', text: 'Carrera 15 #39-57, entre las calles 39 y 40, Cali.' },
+];
+---
+
+<section class="features dark" aria-labelledby="features-title">
+  <div class="fluted" aria-hidden="true"><img class="bg-photo" src="/media/fotos/sala-maquinas.webp" alt="" width="1440" height="960" loading="lazy" data-bg-photo /></div>
+
+  <div class="container-x head">
+    <h2 id="features-title" class="h-section" data-reveal>Instalaciones y servicios</h2>
+    <p class="lede" data-reveal>
+      Un espacio equipado para el entrenamiento de fuerza y acondicionamiento físico, con horario extendido y parqueadero exclusivo.
+    </p>
+  </div>
+
+  <div class="container-x bento">
+    <article class="glass stat" data-reveal>
+      <p class="glass-kicker">Horas de servicio diarias</p>
+      <p class="big tabular" data-count="18">18</p>
+      <p class="glass-text">De lunes a viernes, de 5:00 a.m. a 11:00 p.m., para que entrenes antes o después de tu jornada laboral.</p>
+    </article>
+
+    <div class="cards">
+      {features.map((f) => (
+        <article class="glass" data-reveal>
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d={f.icon} fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          <h3>{f.title}</h3>
+          <p class="glass-text">{f.text}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+
+</section>
+
+<style>
+  .features {
+    padding: 150px 0 140px;
+  }
+  .head {
+    text-align: center;
+  }
+  .head .lede {
+    margin-top: 22px;
+  }
+  .bento {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 16px;
+    margin-top: 64px;
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .glass {
+    padding: 24px;
+    border-radius: 20px;
+    border: 1px solid rgb(255 255 255 / 0.12);
+    background: rgb(26 26 26 / 0.62);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    transition: border-color 240ms ease, translate 300ms var(--ease-out-strong);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .glass:hover {
+      border-color: rgb(247 147 30 / 0.5);
+      translate: 0 -2px;
+    }
+  }
+  .ico {
+    width: 24px;
+    height: 24px;
+    color: var(--color-orange);
+  }
+  .glass h3 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 18px;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .glass-text {
+    margin-top: 8px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--color-mute-dark);
+  }
+  .stat {
+    display: flex;
+    flex-direction: column;
+  }
+  .glass-kicker {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--color-mute-dark);
+  }
+  .big {
+    margin-top: auto;
+    font-size: clamp(110px, 12vw, 168px);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    color: var(--color-orange);
+  }
+  .more {
+    margin-top: 48px;
+    text-align: center;
+  }
+  @media (max-width: 899px) {
+    .features {
+      padding: 110px 0 100px;
+    }
+    .bento {
+      grid-template-columns: 1fr;
+      margin-top: 48px;
+    }
+    .big {
+      margin-top: 24px;
+    }
+  }
+  @media (max-width: 560px) {
+    .cards {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,144 @@
+---
+import Wordmark from './Wordmark.astro';
+import { gym } from '../data/gym';
+
+const links = [
+  { href: '#planes', label: 'Planes' },
+  { href: '#horarios', label: 'Horarios' },
+  { href: '#familia', label: 'Familia Atenas' },
+  { href: '#sede', label: 'Sede' },
+];
+---
+
+<header id="site-header" data-theme="paper" class="shell fixed inset-x-0 top-0 z-50">
+  <div class="flex h-[72px] items-center justify-between gap-6">
+    <a href="#top" class="text-[22px] md:text-[26px]" aria-label="Atenas Gym, ir al inicio">
+      <Wordmark />
+    </a>
+
+    <nav aria-label="Principal" class="hidden items-center gap-8 lg:flex">
+      {links.map((l) => <a href={l.href} class="nav-link text-[16px] font-semibold">{l.label}</a>)}
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <button
+        type="button"
+        class="menu-toggle nav-link min-h-12 px-3 text-[16px] font-bold lg:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        Menú
+      </button>
+      <a href={gym.maps} target="_blank" rel="noopener" class="btn header-btn">
+        Cómo llegar
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <nav id="mobile-menu" aria-label="Menú móvil" class="mobile-menu lg:hidden" hidden>
+    <ul class="flex flex-col pb-6">
+      {links.map((l) => (
+        <li>
+          <a href={l.href} class="display-narrow block py-2 text-[40px] uppercase">{l.label}</a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const header = document.getElementById('site-header')!;
+  const toggle = header.querySelector<HTMLButtonElement>('.menu-toggle')!;
+  const menu = document.getElementById('mobile-menu')!;
+
+  const setOpen = (open: boolean) => {
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.textContent = open ? 'Cerrar' : 'Menú';
+    menu.hidden = !open;
+    header.toggleAttribute('data-open', open);
+  };
+  toggle.addEventListener('click', () => setOpen(menu.hidden));
+  menu.addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).closest('a')) setOpen(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !menu.hidden) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+</script>
+
+<style>
+  header {
+    --mark-ink: var(--hdr-ink);
+    color: var(--hdr-ink);
+    transition: color 300ms ease, background-color 300ms ease;
+  }
+  header[data-theme='paper'] {
+    --hdr-ink: var(--color-ink);
+    --mark-box: var(--color-orange);
+    --mark-box-ink: var(--color-paper);
+    --btn-bg: var(--color-ink);
+    --btn-ink: var(--color-paper);
+    --menu-bg: var(--color-paper);
+  }
+  header[data-theme='ink'] {
+    --hdr-ink: var(--color-paper);
+    --mark-box: var(--color-orange);
+    --mark-box-ink: var(--color-ink);
+    --btn-bg: var(--color-orange);
+    --btn-ink: var(--color-ink);
+    --menu-bg: var(--color-ink);
+  }
+  header[data-theme='orange'] {
+    --hdr-ink: var(--color-ink);
+    --mark-box: var(--color-ink);
+    --mark-box-ink: var(--color-orange);
+    --btn-bg: var(--color-ink);
+    --btn-ink: var(--color-orange);
+    --menu-bg: var(--color-orange);
+  }
+  header {
+    background: var(--menu-bg);
+  }
+  .header-btn {
+    min-height: 44px;
+    padding: 0 16px;
+    font-size: 15px;
+  }
+  .nav-link {
+    position: relative;
+  }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -4px;
+    height: 3px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 280ms var(--ease-out-strong);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .nav-link:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+  }
+  .menu-toggle::after {
+    display: none;
+  }
+  .header-btn {
+    white-space: nowrap;
+  }
+  /* En teléfono el hero ya trae su propio botón de ruta. */
+  @media (max-width: 479px) {
+    .header-btn {
+      display: none;
+    }
+  }
+</style>

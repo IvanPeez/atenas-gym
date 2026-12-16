@@ -1,0 +1,42 @@
+---
+import '../styles/global.css';
+import { url } from '../data/gym';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Atenas Gym · Gimnasio en Cali, Carrera 15 #39-57',
+  description = 'Atenas Gym, gimnasio en la Carrera 15 #39-57 de Cali. Zona de pesas, máquinas, clases grupales, acompañamiento y parqueadero exclusivo. Lunes a viernes de 5:00 a.m. a 11:00 p.m.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#1a1a1a" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(url('/media/fotos/fachada-letrero.webp'), Astro.site).href} />
+    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Big+Shoulders:opsz,wght@10..72,700..900&family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap"
+    />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body>
+    <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-orange focus:p-3 focus:text-black">
+      Saltar al contenido
+    </a>
+    <slot />
+  </body>
+</html>

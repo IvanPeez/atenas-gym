@@ -1,0 +1,207 @@
+---
+import { gym } from '../data/gym';
+
+const links = [
+  { href: '#planes', label: 'Planes' },
+  { href: '#horarios', label: 'Horarios' },
+  { href: '#comunidad', label: 'Comunidad' },
+  { href: '#sede', label: 'Sede' },
+];
+---
+
+<header class="nav wrap" data-nav>
+  <a href="#top" class="brand" aria-label="Atenas Gym, ir al inicio">
+    <span class="brand-mark" aria-hidden="true">A</span>
+    <span>ATENAS GYM</span>
+  </a>
+
+  <nav aria-label="Principal" class="nav-links">
+    {links.map((l) => <a href={l.href}>{l.label}</a>)}
+  </nav>
+
+  <a class="nav-wa" href={gym.whatsapp} target="_blank" rel="noopener">WhatsApp</a>
+
+  <button type="button" class="burger" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
+    <span></span><span></span><span></span>
+  </button>
+
+  <div id="menu" class="menu" hidden>
+    <nav aria-label="Menú móvil">
+      {links.map((l) => <a href={l.href}>{l.label}</a>)}
+      <a href={gym.whatsapp} target="_blank" rel="noopener">WhatsApp</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const nav = document.querySelector<HTMLElement>('[data-nav]')!;
+  const burger = nav.querySelector<HTMLButtonElement>('.burger')!;
+  const menu = nav.querySelector<HTMLElement>('.menu')!;
+
+  const setOpen = (open: boolean) => {
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    menu.hidden = !open;
+    nav.toggleAttribute('data-open', open);
+  };
+  burger.addEventListener('click', () => setOpen(menu.hidden));
+  menu.addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).closest('a')) setOpen(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !menu.hidden) {
+      setOpen(false);
+      burger.focus();
+    }
+  });
+
+  // Fondo sólido al salir del hero; se esconde al bajar y vuelve al subir.
+  let last = scrollY;
+  addEventListener(
+    'scroll',
+    () => {
+      const y = scrollY;
+      nav.toggleAttribute('data-solid', y > innerHeight * 0.6);
+      nav.toggleAttribute('data-hidden', y > last && y > innerHeight && menu.hidden);
+      last = y;
+    },
+    { passive: true },
+  );
+</script>
+
+<style>
+  .nav {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 100;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    height: 64px;
+    color: var(--color-white);
+    transition:
+      transform 420ms var(--ease-out-strong),
+      background-color 300ms ease;
+  }
+  .nav[data-solid],
+  .nav[data-open] {
+    background: var(--color-black);
+  }
+  .nav[data-hidden] {
+    transform: translateY(-100%);
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 20px;
+    font-weight: 500;
+    justify-self: start;
+  }
+  .brand-mark {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    background: var(--color-orange);
+    color: var(--color-black);
+    font-size: 17px;
+    font-weight: 800;
+  }
+  .nav-links {
+    display: flex;
+    gap: 44px;
+    font-size: 16px;
+    text-transform: uppercase;
+  }
+  .nav-links a,
+  .nav-wa {
+    position: relative;
+  }
+  .nav-links a::after,
+  .nav-wa::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -4px;
+    height: 1px;
+    background: var(--color-orange);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 360ms var(--ease-out-strong);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .nav-links a:hover::after,
+    .nav-wa:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+  }
+  .nav-wa {
+    justify-self: end;
+    font-size: 14px;
+    text-transform: uppercase;
+    color: var(--color-orange);
+  }
+  .burger {
+    display: none;
+    justify-self: end;
+    width: 44px;
+    height: 44px;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 4px;
+  }
+  .burger span {
+    display: block;
+    width: 26px;
+    height: 1px;
+    background: currentColor;
+    transition: transform 300ms var(--ease-out-strong), opacity 200ms ease;
+  }
+  .nav[data-open] .burger span:nth-child(1) {
+    transform: translateY(5px) rotate(45deg);
+  }
+  .nav[data-open] .burger span:nth-child(2) {
+    opacity: 0;
+  }
+  .nav[data-open] .burger span:nth-child(3) {
+    transform: translateY(-5px) rotate(-45deg);
+  }
+  .menu {
+    grid-column: 1 / -1;
+    padding: 24px 0 32px;
+  }
+  .menu nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 40px;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+  .menu a:last-child {
+    color: var(--color-orange);
+  }
+  .nav[data-open] {
+    height: auto;
+    min-height: 64px;
+    padding-top: 10px;
+  }
+
+  @media (max-width: 899px) {
+    .nav {
+      grid-template-columns: 1fr auto;
+    }
+    .nav-links,
+    .nav-wa {
+      display: none;
+    }
+    .burger {
+      display: flex;
+    }
+  }
+</style>

@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+@theme {
+  --color-black: #050505;
+  --color-night: #0d0d0d;
+  --color-card: #141414;
+  --color-card-2: #1b1b1b;
+  --color-line: #2a2a2a;
+  --color-mute: #8c8c8c;
+  --color-white: #f5f5f3;
+  --color-orange: #f7931e;
+  --color-orange-deep: #d97706;
+
+  --font-sans: "Host Grotesk", ui-sans-serif, system-ui, sans-serif;
+
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-black);
+    color: var(--color-white);
+    -webkit-text-size-adjust: 100%;
+    scrollbar-color: var(--color-orange) var(--color-black);
+  }
+  body {
+    background: var(--color-black);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.2;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--color-orange);
+    color: var(--color-black);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-orange);
+    outline-offset: 3px;
+  }
+  img,
+  video {
+    display: block;
+    max-width: 100%;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  .wrap {
+    padding-inline: clamp(16px, 1.4vw, 24px);
+  }
+
+  /* Etiqueta de sección con punto, como en la referencia. */
+  .label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16px;
+    font-weight: 400;
+    text-transform: uppercase;
+  }
+  .label::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--color-orange);
+  }
+
+  /* Enlace en mayúsculas con flecha y subrayado que entra al pasar el cursor. */
+  .arrow-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .arrow-link svg {
+    width: 12px;
+    height: 12px;
+    transition: transform 280ms var(--ease-out-strong);
+  }
+  .arrow-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 18px;
+    bottom: -3px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 360ms var(--ease-out-strong);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .arrow-link:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+    .arrow-link:hover svg {
+      transform: translateX(3px);
+    }
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 0 22px;
+    border-radius: 999px;
+    background: var(--color-orange);
+    color: var(--color-black);
+    font-size: 15px;
+    font-weight: 600;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition:
+      transform 160ms var(--ease-out-strong),
+      background-color 220ms ease;
+  }
+  .pill svg {
+    width: 12px;
+    height: 12px;
+    transition: transform 280ms var(--ease-out-strong);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .pill:hover svg {
+      transform: translateX(3px);
+    }
+  }
+  .pill:active {
+    transform: scale(0.97);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .pill:hover {
+      background: var(--color-white);
+    }
+  }
+
+  .js [data-reveal] {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] {
+    opacity: 1;
+  }
+}

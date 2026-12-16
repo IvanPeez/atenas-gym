@@ -1,0 +1,254 @@
+---
+import Arrow from './Arrow.astro';
+import { gym, waLink, cop } from '../data/gym';
+
+const cards = [
+  {
+    id: 'pases',
+    title: 'Pases cortos',
+    img: '/img/reel-fachada.jpg',
+    alt: 'Entrada de Atenas Gym sobre la Carrera 15',
+    statement: 'Para probar el gym o entrenar mientras estás de paso por Cali.',
+    body: 'Pagas en la sede y entrenas ese mismo día. Ideal si quieres conocer el espacio, el equipo y el ambiente antes de quedarte.',
+    listTitle: 'Precios',
+    items: [
+      ['Día', cop(13000)],
+      ['Semana', cop(35000)],
+      ['15 días', cop(50000)],
+      ['Valera 15 días', cop(60000)],
+    ],
+    wa: 'Hola Atenas Gym, quiero información de los pases cortos.',
+  },
+  {
+    id: 'mensual',
+    title: 'Mensualidad',
+    img: '/img/reel-equipo.jpg',
+    alt: 'Socio entrenando en la máquina de press de hombros',
+    statement: 'El plan de quien ya hizo del gym parte de su rutina.',
+    body: 'Un mes completo de pesas y máquinas, con horario de 5 a.m. a 11 p.m. entre semana. Si entrenan dos, el plan pareja sale más barato por persona.',
+    listTitle: 'Precios',
+    items: [
+      ['1 mes', cop(78000)],
+      ['2 meses', cop(145000)],
+      ['Plan pareja', `${cop(73000)} c/u`],
+    ],
+    wa: 'Hola Atenas Gym, quiero información de la mensualidad.',
+  },
+  {
+    id: 'largo',
+    title: 'Largo plazo',
+    img: '/img/reel-entreno.jpg',
+    alt: 'Socio descansando entre series en la sala de máquinas',
+    statement: 'Más tiempo, menos por día. El año completo te sale a $1.918 diarios.',
+    body: 'Para los que entrenan en serio: paga una vez y olvídate de renovar cada mes. Cuanto más largo el plan, menos pagas por cada día de entreno.',
+    listTitle: 'Precios',
+    items: [
+      ['3 meses', cop(204000)],
+      ['6 meses', cop(378000)],
+      ['1 año', cop(700000)],
+    ],
+    wa: 'Hola Atenas Gym, quiero información de los planes de 3, 6 o 12 meses.',
+  },
+  {
+    id: 'horarios',
+    title: 'Horarios',
+    img: '/img/reel-halloween.jpg',
+    alt: 'Clase con luces de colores en la noche de Halloween',
+    statement: 'Abiertos antes del trabajo y después de la jornada.',
+    body: 'Dieciocho horas al día de lunes a viernes, y también fines de semana y festivos. Revisa aquí si estamos abiertos ahora mismo.',
+    listTitle: 'Horario',
+    items: [
+      ['Lunes a viernes', '5 a.m. – 11 p.m.'],
+      ['Sábados', '8 a.m. – 3 p.m.'],
+      ['Domingos y festivos', '9 a.m. – 2 p.m.'],
+    ],
+    wa: 'Hola Atenas Gym, tengo una pregunta sobre los horarios.',
+    status: true,
+  },
+];
+---
+
+<section id="planes" class="plans wrap" aria-labelledby="plans-title">
+  <h2 id="plans-title" class="label">Planes 2026</h2>
+
+  <div class="stack">
+    {cards.map((c, i) => (
+      <article id={c.id === 'horarios' ? 'horarios' : undefined} class="card" style={`--i:${i}`} data-card>
+        <div class="card-inner" data-card-inner>
+          <div class="card-media">
+            <img src={c.img} alt={c.alt} width="360" height="640" loading="lazy" />
+            <span class="card-num">{i + 1}.</span>
+            <h3 class="card-title">{c.title}</h3>
+          </div>
+
+          <div class="card-main">
+            <p class="card-statement">{c.statement}</p>
+            <p class="card-body">{c.body}</p>
+            {c.status && <p class="card-status" data-open-status>Abierto los 7 días</p>}
+            <a class="arrow-link" href={waLink(c.wa)} target="_blank" rel="noopener">Separar por WhatsApp <Arrow /></a>
+          </div>
+
+          <div class="card-side">
+            <p class="card-list-title">{c.listTitle} :</p>
+            <ul class="card-list tabular">
+              {c.items.map(([k, v]) => (
+                <li><span>{k}</span><span>{v}</span></li>
+              ))}
+            </ul>
+            <a class="arrow-link" href={gym.maps} target="_blank" rel="noopener">Cómo llegar <Arrow /></a>
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<script>
+  import { paintStatus } from '../scripts/status';
+  paintStatus();
+</script>
+
+<style>
+  .plans {
+    padding-top: 96px;
+    padding-bottom: 120px;
+    background: var(--color-night);
+  }
+  .stack {
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  /* Las tarjetas se fijan una encima de otra al hacer scroll. */
+  .card {
+    position: sticky;
+    top: calc(88px + var(--i) * 14px);
+  }
+  .card-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 2.2fr);
+    gap: 12px 24px;
+    min-height: 420px;
+    padding: 12px;
+    border-radius: 6px;
+    background: var(--color-card);
+    transform-origin: top center;
+  }
+  .card-media {
+    position: relative;
+    overflow: hidden;
+    border-radius: 3px;
+    background: var(--color-card-2);
+  }
+  .card-media img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.78);
+  }
+  .card-num {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    font-size: 30px;
+    font-weight: 600;
+    color: var(--color-orange);
+  }
+  .card-title {
+    position: absolute;
+    left: 16px;
+    bottom: 14px;
+    right: 16px;
+    font-size: clamp(26px, 2.4vw, 36px);
+    font-weight: 600;
+    line-height: 1.05;
+    text-transform: uppercase;
+  }
+  .card-main {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    padding: 12px 0 8px;
+  }
+  .card-statement {
+    font-size: clamp(22px, 2.1vw, 30px);
+    font-weight: 300;
+    line-height: 1.2;
+    max-width: 22ch;
+  }
+  .card-body {
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 1.4;
+    color: var(--color-mute);
+    max-width: 46ch;
+  }
+  .card-status {
+    font-size: 16px;
+    color: var(--color-orange);
+  }
+  .card-main .arrow-link,
+  .card-side .arrow-link {
+    margin-top: auto;
+    align-self: flex-start;
+  }
+  .card-side {
+    display: flex;
+    flex-direction: column;
+    padding: 12px 12px 8px 0;
+  }
+  .card-list-title {
+    font-size: 12px;
+    text-transform: uppercase;
+  }
+  .card-list {
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 16px;
+    font-weight: 300;
+    color: #cfcfcf;
+  }
+  .card-list li {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .card-list li span:last-child {
+    color: var(--color-white);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 899px) {
+    .plans {
+      padding-top: 72px;
+      padding-bottom: 96px;
+    }
+    .card {
+      position: relative;
+      top: auto;
+    }
+    .card-inner {
+      grid-template-columns: 1fr;
+      min-height: 0;
+      gap: 28px;
+      padding: 10px 10px 24px;
+    }
+    .card-media {
+      aspect-ratio: 4 / 3;
+    }
+    .card-main,
+    .card-side {
+      padding: 0 10px;
+      gap: 24px;
+    }
+    .card-side .arrow-link {
+      margin-top: 24px;
+    }
+  }
+</style>

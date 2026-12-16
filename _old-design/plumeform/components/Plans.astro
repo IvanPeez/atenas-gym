@@ -1,0 +1,185 @@
+---
+import Arrow from './Arrow.astro';
+import { plans, extras, cop, waLink } from '../data/gym';
+
+const cards = plans.map((p) => ({
+  ...p,
+  perDay: Math.round(p.price / p.days),
+  best: p.id === 'ano',
+}));
+---
+
+<section id="planes" class="plans" aria-labelledby="plans-title">
+  <div class="container-x head">
+    <h2 id="plans-title" class="h-section" data-reveal>Planes y tarifas</h2>
+    <p class="lede" data-reveal>
+      Elige la modalidad que mejor se ajuste a tu rutina. A mayor duración del plan, menor es el costo por día de entrenamiento.
+    </p>
+  </div>
+
+  <ul class="container-x grid" data-plan-grid>
+    {cards.map((c) => (
+      <li class:list={['plan', { 'plan--best': c.best }]}>
+        <div class="plan-top">
+          <h3 class="plan-name">{c.name}</h3>
+          {c.best && <span class="plan-badge">Menor costo por día</span>}
+        </div>
+        <p class="plan-price tabular">{cop(c.price)}</p>
+        <p class="plan-day tabular">{c.days > 1 ? `${cop(c.perDay)} por día` : 'Ingreso por un día'}</p>
+      </li>
+    ))}
+  </ul>
+
+  <div class="container-x extras">
+    {extras.map((e) => (
+      <article class="extra" data-reveal>
+        <div>
+          <h3>{e.name}</h3>
+          <p>{e.note}</p>
+        </div>
+        <p class="extra-price tabular">{cop(e.price)}{e.name === 'Plan pareja' ? ' c/u' : ''}</p>
+      </article>
+    ))}
+  </div>
+
+  <div class="container-x more" data-reveal>
+    <p>Tarifas vigentes 2026. El pago se realiza en la sede.</p>
+    <a class="btn btn--orange" href={waLink('Hola, quisiera recibir información sobre los planes de Atenas Gym.')} target="_blank" rel="noopener">Cotizar por WhatsApp <Arrow /></a>
+  </div>
+</section>
+
+<style>
+  .plans {
+    padding: 140px 0;
+    background: var(--color-cream);
+  }
+  .head {
+    text-align: center;
+  }
+  .head .lede {
+    margin-top: 22px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 56px;
+  }
+  .plan {
+    display: flex;
+    flex-direction: column;
+    padding: 22px;
+    border-radius: 18px;
+    border: 1px solid var(--color-line);
+    background: var(--color-card);
+    transition: border-color 240ms ease, translate 280ms var(--ease-out-strong);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .plan:hover {
+      border-color: rgb(247 147 30 / 0.5);
+      translate: 0 -3px;
+    }
+  }
+  .plan-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 24px;
+  }
+  .plan-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--color-mute);
+  }
+  .plan-badge {
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--color-night);
+    color: var(--color-orange);
+    font-size: 11px;
+    font-weight: 800;
+  }
+  .plan-price {
+    margin-top: 18px;
+    font-size: clamp(28px, 2.6vw, 36px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  .plan-day {
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-orange-deep);
+  }
+  .plan--best {
+    border-color: var(--color-orange);
+    background: var(--color-orange);
+    color: var(--color-night);
+  }
+  .plan--best .plan-name,
+  .plan--best .plan-day {
+    color: rgb(26 26 26 / 0.75);
+  }
+
+  .extras {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 14px;
+  }
+  .extra {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 22px 24px;
+    border-radius: 18px;
+    border: 1px solid var(--color-line);
+    background: var(--color-card-2);
+  }
+  .extra h3 {
+    font-size: 16px;
+    font-weight: 800;
+  }
+  .extra p {
+    font-size: 14px;
+    color: var(--color-mute);
+  }
+  .extra .extra-price {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+    white-space: nowrap;
+  }
+  .more {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    margin-top: 44px;
+    font-size: 13px;
+    color: var(--color-mute);
+  }
+
+  @media (max-width: 899px) {
+    .plans {
+      padding: 110px 0;
+    }
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .extras {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 767px) {
+    .plan {
+      padding: 18px;
+    }
+  }
+</style>

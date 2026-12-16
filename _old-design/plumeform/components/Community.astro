@@ -1,0 +1,199 @@
+---
+import { gym } from '../data/gym';
+
+const posts = [
+  { src: '/media/fotos/tabata-andrea-1.webp', alt: 'La profesora Andrea dirigiendo la clase de tabata' },
+  { src: '/media/fotos/tabata-andrea-4.webp', alt: 'La profesora Andrea corrigiendo la técnica de una alumna' },
+  { src: '/media/fotos/tabata-andrea-3.webp', alt: 'Usuario realizando una zancada en la clase de tabata' },
+  { src: '/media/fotos/mancuerna.webp', alt: 'Mancuernas en la zona de peso libre' },
+  { src: '/media/fotos/tabata-andrea-2.webp', alt: 'Clase grupal de tabata con step' },
+  { src: '/media/fotos/sala-maquinas.webp', alt: 'Sala de máquinas de Atenas Gym' },
+];
+
+const items = [
+  { title: 'Clases grupales', text: 'Sesiones de tabata dirigidas por la profesora Andrea, para trabajar resistencia y acondicionamiento.' },
+  { title: 'Acompañamiento', text: 'Orientación durante tu proceso para entrenar con buena técnica y constancia.' },
+  { title: 'Novedades', text: 'Publicamos horarios de clases, actividades y anuncios en nuestro Instagram.' },
+];
+---
+
+<section id="comunidad" class="community" aria-labelledby="community-title">
+  <div class="container-x head">
+    <h2 id="community-title" class="h-section" data-reveal>Entrenamiento acompañado,<br />en comunidad.</h2>
+    <p class="lede" data-reveal>
+      Además de la zona de pesas y máquinas, en Atenas Gym encuentras clases grupales y un equipo que te acompaña en cada etapa de tu entrenamiento.
+    </p>
+  </div>
+
+  <div class="container-x showcase" data-showcase>
+    <div class="browser" data-reveal>
+      <div class="browser-bar">
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="url">instagram.com/atenasgymcali</span>
+      </div>
+      <div class="profile">
+        <img class="avatar" src="/img/logo.jpg" alt="Logo de Atenas Gym" width="150" height="150" loading="lazy" />
+        <div>
+          <p class="handle">atenasgymcali</p>
+          <p class="bio">Gimnasio · Carrera 15 #39-57, Cali</p>
+        </div>
+        <a class="btn btn--orange follow" href={gym.instagram} target="_blank" rel="noopener">Seguir</a>
+      </div>
+      <ul class="grid">
+        {posts.map((p) => (
+          <li><img src={p.src} alt={p.alt} width="1440" height="1800" loading="lazy" /></li>
+        ))}
+      </ul>
+    </div>
+
+    <ul class="items">
+      {items.map((it) => (
+        <li class="item" data-reveal>
+          <h3>{it.title}</h3>
+          <p>{it.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .community {
+    padding: 140px 0;
+    background: var(--color-cream);
+  }
+  .head {
+    text-align: center;
+  }
+  .head .lede {
+    margin-top: 22px;
+  }
+  .showcase {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: center;
+    margin-top: 64px;
+  }
+  .browser {
+    border-radius: 18px;
+    border: 1px solid var(--color-line);
+    background: var(--color-card);
+    overflow: hidden;
+  }
+  .browser-bar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .dots {
+    display: flex;
+    gap: 6px;
+  }
+  .dots i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.18);
+  }
+  .dots i:first-child {
+    background: var(--color-orange);
+  }
+  .url {
+    flex: 1;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.06);
+    font-size: 12px;
+    color: var(--color-mute);
+  }
+  .profile {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 20px;
+  }
+  .avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: 2px solid var(--color-orange);
+  }
+  .handle {
+    font-weight: 800;
+  }
+  .bio {
+    font-size: 13px;
+    color: var(--color-mute);
+  }
+  .follow {
+    margin-left: auto;
+    min-height: 36px;
+    padding: 0 18px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3px;
+  }
+  .grid li {
+    aspect-ratio: 1;
+    overflow: hidden;
+    background: var(--color-card-2);
+  }
+  .grid img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 600ms var(--ease-out-strong);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .grid li:hover img {
+      transform: scale(1.05);
+    }
+  }
+  .items {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .item {
+    padding: 22px 24px;
+    border-radius: 16px;
+    border: 1px solid var(--color-line);
+    background: var(--color-card);
+  }
+  .item h3 {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .item h3::before {
+    content: '';
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 10px;
+    border-radius: 50%;
+    background: var(--color-orange);
+    vertical-align: 2px;
+  }
+  .item p {
+    margin-top: 8px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--color-mute);
+  }
+
+  @media (max-width: 899px) {
+    .community {
+      padding: 110px 0;
+    }
+    .showcase {
+      grid-template-columns: 1fr;
+      margin-top: 48px;
+    }
+  }
+</style>

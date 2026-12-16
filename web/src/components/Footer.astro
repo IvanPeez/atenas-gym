@@ -1,0 +1,202 @@
+---
+import Arrow from './Arrow.astro';
+import { gym, waLink, url } from '../data/gym';
+---
+
+<section class="cta-wrap" aria-labelledby="cta-title">
+  <div class="container-x">
+    <div class="cta" data-reveal>
+      <img class="bw" src={url('/media/fotos/tabata-andrea-2.webp')} alt="" width="1440" height="1800" loading="lazy" data-zoom />
+      <div class="cta-in">
+        <h2 id="cta-title" class="display" data-split>
+          <span class="line"><span>Comienza</span></span>
+          <span class="line"><span class="accent">hoy.</span></span>
+        </h2>
+        <div class="cta-side">
+          <p>Escríbenos para recibir la información de planes y horarios, o visítanos directamente en la sede.</p>
+          <a class="btn" href={waLink('Hola, quisiera recibir información sobre los planes de Atenas Gym.')} target="_blank" rel="noopener">Cotizar por WhatsApp <Arrow /></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="container-x">
+    <div class="cols">
+      <div class="brand-col">
+        <img class="brand" src={url('/media/logo/atenas-gym.svg')} alt="Atenas Gym" width="187" height="24" />
+        <p class="muted">Gimnasio en Cali con zona de pesas, máquinas, clases grupales y acompañamiento.</p>
+      </div>
+      <div>
+        <p class="mono col-t">Visita</p>
+        <ul>
+          <li>Carrera 15 #39-57</li>
+          <li>Cali, Valle del Cauca</li>
+          <li><a href="tel:+573113989665">{gym.phone}</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="mono col-t">Horario</p>
+        <ul>
+          <li>Lun – Vie · 5:00 a.m. – 11:00 p.m.</li>
+          <li>Sábados · 8:00 a.m. – 3:00 p.m.</li>
+          <li>Dom y festivos · 9:00 a.m. – 2:00 p.m.</li>
+        </ul>
+      </div>
+      <div>
+        <p class="mono col-t">Gimnasio</p>
+        <ul>
+          <li><a href="#instalaciones">Instalaciones</a></li>
+          <li><a href="#horarios">Horarios</a></li>
+          <li><a href="#planes">Planes</a></li>
+          <li><a href="#comunidad">Comunidad</a></li>
+          <li><a href="#sede">Sede</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="giant display" aria-hidden="true" data-giant>Atenas</p>
+
+    <div class="bottom mono">
+      <span>© 2026 Atenas Gym · Cali, Colombia</span>
+      <span class="social">
+        <a href={gym.instagram} target="_blank" rel="noopener">Instagram</a>
+        <a href={gym.facebook} target="_blank" rel="noopener">Facebook</a>
+        <a href={gym.whatsapp} target="_blank" rel="noopener">WhatsApp</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .cta-wrap {
+    padding: 40px 0 72px;
+  }
+  .cta {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 24px;
+    min-height: 520px;
+    display: flex;
+    align-items: flex-end;
+  }
+  .cta img {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 35%;
+  }
+  .cta::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(60% 80% at 75% 50%, rgb(247 147 30 / 0.55), transparent 70%),
+      linear-gradient(90deg, rgb(20 20 20 / 0.85) 0%, rgb(60 30 5 / 0.55) 60%, rgb(247 147 30 / 0.35) 100%);
+  }
+  .cta-in {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
+    align-items: end;
+    gap: 32px;
+    width: 100%;
+    padding: clamp(28px, 4vw, 56px);
+  }
+  .cta h2 {
+    font-size: clamp(72px, 12vw, 180px);
+  }
+  .cta-side p {
+    margin-bottom: 22px;
+    font-size: 16px;
+    color: #ece7df;
+  }
+
+  .foot {
+    position: relative;
+    padding-top: 40px;
+    overflow: clip;
+  }
+  .cols {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1.3fr 0.8fr;
+    gap: 32px;
+  }
+  .brand {
+    height: 24px;
+    width: auto;
+  }
+  .brand-col p {
+    margin-top: 16px;
+    max-width: 32ch;
+    font-size: 14px;
+  }
+  .col-t {
+    font-size: 11px;
+    color: var(--color-mute);
+    margin-bottom: 14px;
+  }
+  .cols ul {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 14px;
+  }
+  .cols a {
+    transition: color 180ms ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .cols a:hover,
+    .social a:hover {
+      color: var(--color-orange);
+    }
+  }
+  .giant {
+    margin-top: 48px;
+    font-size: clamp(120px, 30vw, 460px);
+    font-weight: 900;
+    line-height: 0.8;
+    text-align: center;
+    color: #242424;
+    user-select: none;
+  }
+  .bottom {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 24px 0 32px;
+    border-top: 1px solid var(--color-line);
+    font-size: 11px;
+    color: var(--color-mute);
+  }
+  .social {
+    display: flex;
+    gap: 20px;
+  }
+
+  @media (max-width: 899px) {
+    .cta-in {
+      grid-template-columns: 1fr;
+    }
+    .cta {
+      min-height: 560px;
+    }
+    .cols {
+      grid-template-columns: 1fr 1fr;
+    }
+    .brand-col {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (max-width: 480px) {
+    .cols {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

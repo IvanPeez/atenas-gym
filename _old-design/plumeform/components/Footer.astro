@@ -1,0 +1,116 @@
+---
+import Arrow from './Arrow.astro';
+import { gym, waLink } from '../data/gym';
+
+const cols = [
+  { title: 'Gimnasio', links: [['Planes', '#planes'], ['Horarios', '#horarios'], ['Comunidad', '#comunidad'], ['Sede', '#sede']] },
+  { title: 'Contacto', links: [[gym.phone, 'tel:+573113989665'], ['WhatsApp', gym.whatsapp], ['Google Maps', gym.maps]] },
+  { title: 'Redes', links: [['Instagram', gym.instagram], ['Facebook', gym.facebook]] },
+];
+---
+
+<footer class="footer dark">
+  <div class="fluted" aria-hidden="true"><img class="bg-photo" src="/media/fotos/fachada-letrero.webp" alt="" width="1440" height="1800" loading="lazy" data-bg-photo /></div>
+
+  <div class="container-x cta">
+    <h2 class="h-display" data-reveal>Comienza hoy tu<br />proceso en Atenas Gym.</h2>
+    <div class="cta-actions" data-reveal>
+      <a class="btn btn--orange" href={waLink('Hola, quisiera recibir información sobre los planes de Atenas Gym.')} target="_blank" rel="noopener">Cotizar por WhatsApp <Arrow /></a>
+    </div>
+  </div>
+
+  <div class="container-x bottom">
+    <div class="brand-col">
+      <img class="brand" src="/media/logo/atenas-gym.svg" alt="Atenas Gym" width="180" height="23" loading="lazy" />
+      <p class="addr">{gym.street}<br />{gym.city}</p>
+    </div>
+    {cols.map((c) => (
+      <div>
+        <p class="col-title">{c.title}</p>
+        <ul>
+          {c.links.map(([label, href]) => (
+            <li><a href={href} target={href.startsWith('http') ? '_blank' : undefined} rel={href.startsWith('http') ? 'noopener' : undefined}>{label}</a></li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+  <p class="container-x copy">© 2026 Atenas Gym · Cali, Colombia. Todos los derechos reservados.</p>
+</footer>
+
+<style>
+  .footer {
+    padding: 150px 0 32px;
+  }
+  .cta {
+    text-align: center;
+  }
+  .cta-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 22px;
+    margin-top: 32px;
+  }
+  .cta-link {
+    font-size: 14px;
+    font-weight: 700;
+    border-bottom: 1.5px solid rgb(255 255 255 / 0.5);
+  }
+  .bottom {
+    display: grid;
+    grid-template-columns: 2fr repeat(3, 1fr);
+    gap: 32px;
+    margin-top: 150px;
+    padding-top: 32px;
+    border-top: 1px solid rgb(255 255 255 / 0.12);
+  }
+  .brand {
+    height: 24px;
+    width: auto;
+  }
+  .addr {
+    margin-top: 12px;
+    font-size: 14px;
+    color: var(--color-mute-dark);
+  }
+  .col-title {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-mute-dark);
+  }
+  .bottom ul {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 12px;
+    font-size: 14px;
+  }
+  .bottom a {
+    transition: color 180ms ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .bottom a:hover {
+      color: var(--color-orange);
+    }
+  }
+  .copy {
+    margin-top: 48px;
+    font-size: 12px;
+    color: var(--color-mute-dark);
+  }
+  @media (max-width: 767px) {
+    .footer {
+      padding-top: 110px;
+    }
+    .bottom {
+      grid-template-columns: 1fr 1fr;
+      margin-top: 100px;
+    }
+    .brand-col {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

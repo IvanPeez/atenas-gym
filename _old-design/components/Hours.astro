@@ -1,0 +1,203 @@
+---
+import { hours, fmtHour, gym } from '../data/gym';
+
+const ticks = [0, 6, 12, 18, 24];
+const pct = (h: number) => `${(h / 24) * 100}%`;
+---
+
+<section id="horarios" data-chapter="orange" class="hours shell" aria-labelledby="horarios-title">
+  <div class="hours-head">
+    <h2 id="horarios-title" class="hours-title" data-reveal>
+      <span class="soft">Abierto 18 horas</span><br />de lunes a viernes
+    </h2>
+    <div class="hours-side" data-reveal>
+      <p class="hours-status" data-open-status>Lunes a viernes de 5 a.m. a 11 p.m.</p>
+      <a class="btn" href={gym.maps} target="_blank" rel="noopener">
+        Cómo llegar
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <div class="scale tabular" aria-hidden="true">
+    {ticks.map((t) => <span style={`left:${pct(t)}`}>{t === 24 ? '12 a.m.' : fmtHour(t)}</span>)}
+  </div>
+
+  <ol class="bands">
+    {hours.map((h, i) => (
+      <li class="band" data-day={i}>
+        <span class="band-day">{h.day}</span>
+        <span class="band-track">
+          <span class="band-bar" style={`left:${pct(h.open)};width:${pct(h.close - h.open)}`} data-bar></span>
+          <span class="band-now" data-now hidden>Ahora</span>
+        </span>
+        <span class="band-time tabular">{fmtHour(h.open)} – {fmtHour(h.close)}</span>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<script>
+  import { paintStatus } from '../scripts/status';
+
+  const s = paintStatus();
+  const band = document.querySelector<HTMLElement>(`.band[data-day="${s.index}"]`);
+  if (band) {
+    band.dataset.today = '';
+    band.querySelector('.band-day')!.insertAdjacentHTML('beforeend', '<span class="sr-only"> (hoy)</span>');
+    const now = band.querySelector<HTMLElement>('[data-now]')!;
+    now.style.left = `${(s.hour / 24) * 100}%`;
+    now.hidden = false;
+  }
+</script>
+
+<style>
+  .hours {
+    background: var(--color-orange);
+    color: var(--color-ink);
+    padding-block: 160px;
+    min-height: 100svh;
+  }
+  .hours-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: 32px;
+  }
+  .hours-title {
+    font-weight: 900;
+    font-stretch: 82%;
+    font-variation-settings: "wdth" 82;
+    text-transform: uppercase;
+    font-size: clamp(44px, 5.6vw, 92px);
+    line-height: 0.92;
+    letter-spacing: -0.01em;
+  }
+  .soft {
+    color: var(--color-ember);
+  }
+  .hours-side {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 16px;
+    --btn-bg: var(--color-ink);
+    --btn-ink: var(--color-orange);
+  }
+  .hours-status {
+    font-size: 20px;
+    font-weight: 800;
+  }
+
+  .scale {
+    position: relative;
+    height: 24px;
+    margin: 72px 220px 12px 240px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .scale span {
+    position: absolute;
+    top: 0;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+  .scale span:first-child {
+    transform: none;
+  }
+  .scale span:last-child {
+    transform: translateX(-100%);
+  }
+
+  .bands {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .band {
+    display: grid;
+    grid-template-columns: 200px 1fr 180px;
+    align-items: center;
+    gap: 20px;
+    height: 76px;
+    padding: 0 20px;
+    background: var(--color-orange-2);
+  }
+  .band:nth-child(even) {
+    background: var(--color-orange-3);
+  }
+  .band[data-today] {
+    background: var(--color-ink);
+    color: var(--color-orange);
+  }
+  .band-day {
+    font-size: 20px;
+    font-weight: 800;
+  }
+  .band-track {
+    position: relative;
+    height: 28px;
+  }
+  .band-bar {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    background: var(--color-ink);
+    transform-origin: left;
+  }
+  .band[data-today] .band-bar {
+    background: var(--color-orange);
+  }
+  .band-now {
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-size: 13px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .band-time {
+    font-size: 18px;
+    font-weight: 700;
+    text-align: right;
+  }
+
+  @media (max-width: 767px) {
+    .hours {
+      padding-block: 120px;
+      min-height: 0;
+    }
+    .hours-title {
+      font-size: 8.4vw;
+    }
+    .hours-side {
+      align-items: flex-start;
+    }
+    .scale {
+      margin: 48px 16px 8px;
+    }
+    .band {
+      grid-template-columns: 1fr auto;
+      grid-template-rows: auto auto;
+      height: auto;
+      padding: 16px;
+      gap: 10px 12px;
+    }
+    .band-track {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      height: 20px;
+    }
+    .band-day {
+      font-size: 18px;
+    }
+    .band-time {
+      font-size: 16px;
+    }
+  }
+</style>

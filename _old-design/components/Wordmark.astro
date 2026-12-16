@@ -1,0 +1,36 @@
+---
+// Wordmark de la marca: "ATENAS" en tinta + "GYM" dentro de su caja.
+// Los colores salen de --mark-ink, --mark-box y --mark-box-ink para que el header los cambie por capítulo.
+interface Props {
+  class?: string;
+}
+const { class: className = '' } = Astro.props;
+---
+
+<span class:list={['wordmark', className]} aria-label="Atenas Gym">
+  <span aria-hidden="true">ATENAS</span><span class="wordmark-box" aria-hidden="true">GYM</span>
+</span>
+
+<style>
+  .wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.18em;
+    font-weight: 900;
+    font-stretch: 125%;
+    font-variation-settings: "wdth" 125;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    color: var(--mark-ink, var(--color-ink));
+    transition: color 300ms ease;
+  }
+  .wordmark-box {
+    padding: 0.14em 0.22em 0.1em;
+    border-radius: 0.14em;
+    background: var(--mark-box, var(--color-orange));
+    color: var(--mark-box-ink, var(--color-paper));
+    transition:
+      background-color 300ms ease,
+      color 300ms ease;
+  }
+</style>

@@ -1,0 +1,183 @@
+---
+import { gym } from '../data/gym';
+
+const lines = ['ATENAS', 'GYM'];
+---
+
+<section id="top" class="hero relative" aria-labelledby="hero-title">
+  <div class="field-top" data-chapter="paper"></div>
+  <div class="field-bottom" data-chapter="orange" data-hero-field></div>
+
+  <h1 id="hero-title" class="hero-title display">
+    <span class="sr-only">Atenas Gym, gimnasio en Cali</span>
+    {['above', 'below'].map((layer) => (
+      <span class:list={['hero-copy', `hero-copy--${layer}`]} aria-hidden="true">
+        {lines.map((line) => (
+          <span class="hero-line">
+            {[...line].map((ch) => <span class="hero-char">{ch}</span>)}
+          </span>
+        ))}
+      </span>
+    ))}
+  </h1>
+
+  <div class="hero-lede shell" data-hero-lede>
+    <p>Gimnasio en la Carrera 15 con 39, en Cali. Abrimos a las 5 de la mañana y tenemos planes desde $13.000 el día.</p>
+    <div class="hero-actions">
+      <a class="btn" href={gym.maps} target="_blank" rel="noopener">
+        Cómo llegar a la sede
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>
+      </a>
+      <a class="hero-link" href="#planes">Ver planes</a>
+    </div>
+  </div>
+
+  <div class="hero-facts shell" data-hero-facts>
+    <p class="tabular">Lun a vie, 5 a.m. – 11 p.m.</p>
+    <p class="tabular">Desde $13.000 el día</p>
+    <p data-open-status>Abierto los 7 días</p>
+  </div>
+</section>
+
+<style>
+  .hero {
+    --seam: 50svh;
+    --fs: min(14.2vw, 236px);
+    position: relative;
+    min-height: max(100svh, 760px);
+    display: flex;
+    flex-direction: column;
+    background: var(--color-orange);
+  }
+  .field-top {
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: var(--seam);
+    background: var(--color-paper);
+  }
+  .field-bottom {
+    position: absolute;
+    inset: var(--seam) 0 0 0;
+    background: var(--color-orange);
+    transform-origin: bottom;
+  }
+
+  .hero-title {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: var(--seam);
+    font-size: var(--fs);
+    line-height: 0.86;
+    text-align: center;
+    /* La costura corta el tercio superior de la segunda línea. */
+    --cut: 1.14em;
+    transform: translateY(calc(var(--cut) * -1));
+    height: 1.72em;
+  }
+  .hero-copy {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .hero-copy--above {
+    color: var(--color-ink);
+    clip-path: inset(0 0 calc(100% - var(--cut)) 0);
+  }
+  .hero-copy--below {
+    color: var(--color-ember);
+    clip-path: inset(var(--cut) 0 0 0);
+  }
+  .hero-line {
+    display: block;
+    height: 0.86em;
+    overflow: clip;
+    overflow-clip-margin: 0.04em;
+  }
+  .hero-char {
+    display: inline-block;
+    will-change: transform;
+  }
+
+  /* El texto arranca bajo la parte sumergida del titular. */
+  .hero-lede {
+    position: relative;
+    padding-top: calc(var(--seam) + var(--fs) * 0.6 + 48px);
+    text-align: center;
+    font-size: 20px;
+    line-height: 1.45;
+    font-weight: 500;
+    color: var(--color-ink);
+  }
+  .hero-lede p {
+    max-width: 34em;
+    margin-inline: auto;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 12px 28px;
+    margin-top: 24px;
+    --btn-bg: var(--color-ink);
+    --btn-ink: var(--color-orange);
+  }
+  .hero-link {
+    font-size: 16px;
+    font-weight: 800;
+    text-decoration-line: underline;
+  }
+
+  .hero-facts {
+    position: relative;
+    margin-top: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: end;
+    gap: 24px;
+    padding-top: 48px;
+    padding-bottom: 40px;
+    color: var(--color-ink);
+  }
+  .hero-facts p {
+    font-weight: 800;
+    font-stretch: 82%;
+    font-variation-settings: "wdth" 82;
+    font-size: clamp(22px, 2.2vw, 32px);
+    line-height: 1.05;
+  }
+  .hero-facts p:last-child {
+    text-align: right;
+  }
+  .hero-facts p:nth-child(2) {
+    text-align: center;
+  }
+
+  @media (max-width: 767px) {
+    .hero {
+      --seam: 40svh;
+      --fs: 17vw;
+      min-height: 100svh;
+    }
+    .hero-lede {
+      font-size: 17px;
+      padding-top: calc(var(--seam) + var(--fs) * 0.6 + 32px);
+    }
+    .hero-lede p {
+      max-width: 30ch;
+    }
+    .hero-facts {
+      grid-template-columns: 1fr;
+      gap: 10px;
+      padding-bottom: 32px;
+    }
+    .hero-facts p,
+    .hero-facts p:nth-child(2),
+    .hero-facts p:last-child {
+      text-align: left;
+    }
+  }
+</style>

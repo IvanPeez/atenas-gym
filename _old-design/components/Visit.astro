@@ -1,0 +1,171 @@
+---
+import { gym } from '../data/gym';
+---
+
+<section id="sede" data-chapter="paper" class="visit" aria-labelledby="sede-title">
+  <ul class="rows">
+    <li class="row">
+      <h2 id="sede-title" class="row-text">Ven a la sede</h2>
+      <img class="row-logo" src="/img/logo.jpg" alt="Logo de Atenas Gym" width="150" height="150" loading="lazy" />
+    </li>
+    <li class="row">
+      <a class="row-text row-link" href={gym.maps} target="_blank" rel="noopener">{gym.street}</a>
+    </li>
+    <li class="row">
+      <span class="row-text">{gym.city}</span>
+    </li>
+    <li class="row">
+      <span class="row-text tabular">Lun a vie, 5 a.m. – 11 p.m.</span>
+    </li>
+    <li class="row">
+      <span class="row-text tabular">Sáb 8 – 3 · Dom y festivos 9 – 2</span>
+    </li>
+    <li class="row">
+      <a class="row-text row-link tabular" href="tel:+573113989665">{gym.phone}</a>
+    </li>
+    <li class="row row--greet">
+      <span class="row-text">Te esperamos</span>
+      <a class="go" href={gym.maps} target="_blank" rel="noopener" aria-label="Abrir la ruta a Atenas Gym en Google Maps">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12.5 5.5 19 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>
+      </a>
+    </li>
+  </ul>
+
+  <div class="map" data-reveal>
+    <img class="map-poster" src="/img/reel-fachada.jpg" alt="" width="360" height="640" loading="lazy" />
+    <iframe
+      title="Mapa de Atenas Gym, Carrera 15 #39-57, Cali"
+      src={gym.mapsEmbed}
+      referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+</section>
+
+<style>
+  .visit {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    padding-top: 120px;
+  }
+  .rows {
+    display: flex;
+    flex-direction: column;
+  }
+  .row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 150px;
+    padding: 0 clamp(16px, 2.2vw, 32px) 24px;
+    background: var(--color-paper);
+  }
+  .row:nth-child(even) {
+    background: var(--color-stone);
+  }
+  .row-text {
+    font-weight: 500;
+    font-stretch: 90%;
+    font-variation-settings: "wdth" 90;
+    font-size: clamp(40px, 6vw, 88px);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .row-link {
+    text-decoration-line: underline;
+    text-decoration-thickness: 0.05em;
+    text-underline-offset: 0.12em;
+    transition: color 200ms ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .row-link:hover {
+      color: var(--color-orange-3);
+    }
+  }
+  .nowrap {
+    white-space: nowrap;
+  }
+  .row-logo {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    object-fit: cover;
+    align-self: center;
+    margin-top: 24px;
+  }
+  .row--greet {
+    justify-content: flex-start;
+    align-items: center;
+    padding-block: 32px;
+  }
+  .go {
+    display: grid;
+    place-items: center;
+    width: clamp(52px, 5.4vw, 80px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--color-orange);
+    color: var(--color-ink);
+    transition: transform 160ms var(--ease-out-strong), background-color 200ms ease;
+  }
+  .go svg {
+    width: 45%;
+    transition: transform 240ms var(--ease-out-strong);
+  }
+  .go:active {
+    transform: scale(0.94);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .go:hover svg {
+      transform: translateX(3px);
+    }
+  }
+
+  /* La foto de la fachada queda detrás mientras el mapa carga. */
+  .map {
+    position: relative;
+    height: 60svh;
+    min-height: 360px;
+    background: var(--color-stone);
+  }
+  .map-poster {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(1) brightness(0.9);
+  }
+  .map iframe {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    filter: grayscale(1) contrast(1.05);
+  }
+
+  @media (max-width: 767px) {
+    .visit {
+      padding-top: 96px;
+    }
+    .row {
+      min-height: 84px;
+      padding: 0 16px 16px;
+    }
+    .row-text {
+      font-size: 9.6vw;
+    }
+    .row-logo {
+      width: 56px;
+      height: 56px;
+    }
+    .row--greet {
+      background: var(--color-orange);
+      justify-content: space-between;
+    }
+    .go {
+      width: 56px;
+      background: var(--color-ink);
+      color: var(--color-orange);
+    }
+  }
+</style>

@@ -1,0 +1,107 @@
+---
+import { existsSync } from 'node:fs';
+
+// Si existe public/video/hero.mp4 se usa como fondo; si no, la foto del gym hace de póster.
+const hasVideo = existsSync('public/video/hero.mp4');
+const lines = [
+  { text: 'Entrena', cls: 'l1' },
+  { text: 'sin', cls: 'l2' },
+  { text: 'excusas', cls: 'l3' },
+];
+---
+
+<section id="top" class="hero" aria-labelledby="hero-title">
+  <div class="hero-media" data-hero-media>
+    {hasVideo ? (
+      <video src="/video/hero.mp4" poster="/img/reel-equipo.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
+    ) : (
+      <img src="/img/reel-equipo.jpg" alt="" width="360" height="640" />
+    )}
+  </div>
+
+  <h1 id="hero-title" class="hero-title">
+    <span class="sr-only">Atenas Gym, gimnasio en Cali: </span>
+    {lines.map((l) => (
+      <span class:list={['hero-line', l.cls]}>
+        <span class="hero-word" data-hero-word>{l.text}</span>
+      </span>
+    ))}
+  </h1>
+
+  <p class="hero-intro" data-hero-intro>
+    Gimnasio en la Carrera 15 #39-57, Cali. Abrimos a las 5 a.m. y tenemos planes desde $13.000 el día.
+  </p>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    height: 100svh;
+    min-height: 600px;
+    overflow: hidden;
+    background: var(--color-black);
+  }
+  .hero-media {
+    position: absolute;
+    inset: 0;
+  }
+  .hero-media img,
+  .hero-media video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: blur(14px) brightness(0.55) saturate(1.15);
+    transform: scale(1.12);
+  }
+  .hero-title {
+    position: absolute;
+    inset: 0;
+    padding: 96px clamp(16px, 1.4vw, 24px) 0;
+    font-size: clamp(64px, 12.4vw, 200px);
+    font-weight: 600;
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+  }
+  .hero-line {
+    display: block;
+    overflow: clip;
+    overflow-clip-margin: 0.06em;
+  }
+  .hero-word {
+    display: inline-block;
+  }
+  .l1 {
+    padding-top: 6vh;
+  }
+  .l2 {
+    padding-left: 30%;
+  }
+  .l3 {
+    text-align: right;
+    color: var(--color-orange);
+  }
+  .hero-intro {
+    position: absolute;
+    left: clamp(16px, 1.4vw, 24px);
+    bottom: 24px;
+    max-width: 290px;
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.25;
+  }
+  @media (max-width: 767px) {
+    .hero-title {
+      padding-top: 120px;
+      font-size: 17.5vw;
+    }
+    .l2 {
+      padding-left: 22%;
+    }
+    .hero-intro {
+      font-size: 16px;
+      max-width: 300px;
+      bottom: 32px;
+    }
+  }
+</style>
